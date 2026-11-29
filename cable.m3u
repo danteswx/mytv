@@ -150,10 +150,16 @@ http://www.j1s2cn.com:3257/stream/channelid/2035401912?auth=PQgplJJUrpQdu9Uk6VeO
 http://www.j1s2cn.com:3257/stream/channelid/253961239?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://storage-r3.photofinale.com/storage/8.0/photo.aspx?photo=1103084976&size=240&m=134200856033376314&x=Gs4xlBkOcOi5YbcwbW8PPc6d6KG7b9Db" tvg-id="7c435aa8ba15e6104a79924d5f9d4f5b" tvg-chno="109" group-title="卫视频道",多彩文体4K
 http://www.j1s2cn.com:3257/stream/channelid/677004156?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Chongqing.png" tvg-id="b7f15b63e89646ab57d24355fd0ee34c" tvg-chno="110" group-title="卫视频道",重庆卫视
-http://www.j1s2cn.com:3257/stream/channelid/1666970039?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Tianjin.png" tvg-id="120bd341f8cf4f109526e1af43e88c7e" tvg-chno="111" group-title="卫视频道",天津卫视
-http://www.j1s2cn.com:3257/stream/channelid/1104349970?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Tianjin.png" tvg-id="359b94bafc66686f468c656d5e49bdb9" tvg-chno="100" group-title="卫视频道",天津卫视4K
+http://192.168.10.1:8800/rtp/239.49.1.98:8000
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Chongqing.png" tvg-id="4d7b76bd26cb64f0951be198fbf94084" tvg-chno="101" group-title="卫视频道",重庆卫视4K
+http://192.168.10.1:8800/rtp/239.49.1.104:8000
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Liaoning.png" tvg-id="cebfb855b25d19a27aa16742a5bcae21" tvg-chno="102" group-title="卫视频道",辽宁卫视4K
+http://192.168.10.1:8800/rtp/239.49.1.100:8000
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Jiangxi.png" tvg-id="6fb207ed39ad99b4d2b0fe30c6efd557" tvg-chno="103" group-title="卫视频道",江西卫视4K
+http://192.168.10.1:8800/rtp/239.49.1.102:8000
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVLogo/main/img/Guizhou.png" tvg-id="d346942b2067319df01481da9f1ad189" tvg-chno="104" group-title="卫视频道",贵州卫视4K
+http://192.168.10.1:8800/rtp/239.49.1.106:8000
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Henan.png" tvg-id="b173da8368e4bd6aa7ea5887ba819617" tvg-chno="112" group-title="卫视频道",河南卫视
 http://www.j1s2cn.com:3257/stream/channelid/64648113?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Anhui.png" tvg-id="2520e5b848f33021ed843e5733699682" tvg-chno="113" group-title="卫视频道",安徽卫视
@@ -164,20 +170,14 @@ http://www.j1s2cn.com:3257/stream/channelid/14214699?auth=PQgplJJUrpQdu9Uk6VeO88
 http://www.j1s2cn.com:3257/stream/channelid/450688438?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Heilongjiang.png" tvg-id="d1f4539c78d9d84554b69333e3e4482a" tvg-chno="116" group-title="卫视频道",黑龙江卫视
 http://www.j1s2cn.com:3257/stream/channelid/475264209?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Liaoning.png" tvg-id="533606d2a5d7d11dec720003fae933b0" tvg-chno="117" group-title="卫视频道",辽宁卫视
-http://www.j1s2cn.com:3257/stream/channelid/1376138835?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Hubei.png" tvg-id="745ce56df697d7120f86711f0e91efbb" tvg-chno="118" group-title="卫视频道",湖北卫视
 http://www.j1s2cn.com:3257/stream/channelid/1843747956?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Jiangxi.png" tvg-id="7cb8d2ab8b1fa5d0c51c90058020d64c" tvg-chno="119" group-title="卫视频道",江西卫视
-http://www.j1s2cn.com:3257/stream/channelid/735230076?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Hebei.png" tvg-id="5f0e9a87415e1371c7e3ca5aaa5f0be5" tvg-chno="120" group-title="卫视频道",河北卫视
 http://www.j1s2cn.com:3257/stream/channelid/127536735?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Jilin.png" tvg-id="50948188ece51360ffd2e54c19d05feb" tvg-chno="121" group-title="卫视频道",吉林卫视
 http://www.j1s2cn.com:3257/stream/channelid/142709840?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Yunnan.png" tvg-id="0a8f2f77f12953a3416010683a3a9790" tvg-chno="122" group-title="卫视频道",云南卫视
 http://www.j1s2cn.com:3257/stream/channelid/1999605514?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVLogo/main/img/Guizhou.png" tvg-id="17d88e66663c092d310bba1141a382b2" tvg-chno="123" group-title="卫视频道",贵州卫视-ITV
-http://www.j1s2cn.com:3257/stream/channelid/1720637463?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Guangxi.png" tvg-id="88d12928d9272a41103b0646a904542e" tvg-chno="124" group-title="卫视频道",广西卫视
 http://www.j1s2cn.com:3257/stream/channelid/673829256?auth=PQgplJJUrpQdu9Uk6VeO882x78iQ&profile=pass
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/Shanxi_.png" tvg-id="49eb6c3e5569f655bb8c63abb0517bf9" tvg-chno="125" group-title="卫视频道",山西卫视
