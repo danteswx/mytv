@@ -1,1 +1,1548 @@
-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
+var _qqCtx = {};
+
+var rule = {
+    title: '腾讯视频',
+    host: 'https://v.qq.com',
+    homeUrl: '/channel/cartoon',
+    detailUrl: 'https://node.video.qq.com/x/api/float_vinfo2?cid=fyid',
+    searchUrl: '**',
+    searchable: 2,
+    filterable: 1,
+    multi: 1,
+    url: '/channel/fyclass?pg=fypage',
+ 
+    filter_url: 'sort={{fl.sort or 75}}&itype={{fl.itype}}&ipay={{fl.ipay}}&iarea={{fl.iarea}}&iyear={{fl.iyear}}&theater={{fl.theater}}&award={{fl.award}}&recommend={{fl.recommend}}&recommend_1={{fl.recommend_1}}&recommend_2={{fl.recommend_2}}&recommend_3={{fl.recommend_3}}&producer={{fl.producer}}&characteristic={{fl.characteristic}}&exclusive={{fl.exclusive}}&itrailer={{fl.itrailer}}&iregion={{fl.iregion}}&pay={{fl.pay}}&anime_status={{fl.anime_status}}&item={{fl.item}}&all={{fl.all}}&gender={{fl.gender}}&language={{fl.language}}&child_ip={{fl.child_ip}}&prefer={{fl.prefer}}&story={{fl.story}}&identity={{fl.identity}}&attraction={{fl.attraction}}',
+   
+    filter: {
+        "tv": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新上架", "v": "79" },
+                    { "n": "高分好评", "v": "85" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "类型",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "爱情", "v": "1" },
+                    { "n": "都市", "v": "2" },
+                    { "n": "青春", "v": "3" },
+                    { "n": "奇幻", "v": "4" },
+                    { "n": "武侠", "v": "5" },
+                    { "n": "古装", "v": "6" },
+                    { "n": "科幻", "v": "7" },
+                    { "n": "猎奇", "v": "8" },
+                    { "n": "竞技", "v": "9" },
+                    { "n": "传奇", "v": "10" },
+                    { "n": "逆袭", "v": "19" },
+                    { "n": "军旅", "v": "11" },
+                    { "n": "家庭", "v": "12" },
+                    { "n": "喜剧", "v": "13" },
+                    { "n": "悬疑", "v": "14" },
+                    { "n": "权谋", "v": "15" },
+                    { "n": "革命", "v": "16" },
+                    { "n": "现实", "v": "17" },
+                    { "n": "刑侦", "v": "18" },
+                    { "n": "民国", "v": "20" },
+                    { "n": "IP改编", "v": "21" }
+                ]
+            },
+            {
+                "key": "ipay",
+                "name": "资费",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "1" },
+                    { "n": "限免", "v": "2" },
+                    { "n": "会员", "v": "3" }
+                ]
+            },
+            {
+                "key": "iarea",
+                "name": "地区",
+                "value": [
+                    { "n": "地区", "v": "-1" },
+                    { "n": "内地", "v": "0" },
+                    { "n": "中国香港", "v": "14" },
+                    { "n": "中国台湾", "v": "4" },
+                    { "n": "美国", "v": "8" },
+                    { "n": "泰国", "v": "9" },
+                    { "n": "英国", "v": "1" },
+                    { "n": "韩国", "v": "5" },
+                    { "n": "日本", "v": "10" },
+                    { "n": "其他", "v": "9999" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年份",
+                "value": [
+                    { "n": "年份", "v": "-1" },
+                    { "n": "即将上线", "v": "1" },
+                    { "n": "2026", "v": "2026" },
+                    { "n": "2025", "v": "2025" },
+                    { "n": "2024", "v": "2" },
+                    { "n": "2023", "v": "3" },
+                    { "n": "2022", "v": "4" },
+                    { "n": "2021", "v": "5" },
+                    { "n": "2020-2016", "v": "6" },
+                    { "n": "2015-2011", "v": "7" },
+                    { "n": "2010-2000", "v": "8" },
+                    { "n": "更早", "v": "9" }
+                ]
+            },
+            {
+                "key": "theater",
+                "name": "剧场",
+                "value": [
+                    { "n": "剧场", "v": "-1" },
+                    { "n": "X剧场", "v": "1" },
+                    { "n": "板凳单元", "v": "2" },
+                    { "n": "萤火单元", "v": "3" },
+                    { "n": "十分剧场", "v": "4" }
+                ]
+            },
+            {
+                "key": "award",
+                "name": "获奖",
+                "value": [
+                    { "n": "奖项", "v": "-1" },
+                    { "n": "白玉兰奖", "v": "1" },
+                    { "n": "飞天奖", "v": "2" },
+                    { "n": "金鹰奖", "v": "3" }
+                ]
+            },
+            {
+                "key": "recommend",
+                "name": "推荐",
+                "value": [
+                    { "n": "全部", "v": "-1" },
+                    { "n": "命运坎坷", "v": "poi_00004535" },
+                    { "n": "身份顶替", "v": "poi_00004375" },
+                    { "n": "侦查追踪", "v": "poi_00004228" },
+                    { "n": "东方玄幻", "v": "poi_00003596" },
+                    { "n": "乡村题材", "v": "poi_00003410" },
+                    { "n": "亲情", "v": "poi_00004482,poi_00004198" },
+                    { "n": "反转", "v": "poi_00004844" },
+                    { "n": "奇幻爱情", "v": "poi_00003396" },
+                    { "n": "宅门风云", "v": "poi_00003292" },
+                    { "n": "重来人生", "v": "poi_00004120" },
+                    { "n": "都市奇幻", "v": "poi_00003588" },
+                    { "n": "探寻真相", "v": "poi_00004416" },
+                    { "n": "古装爱情", "v": "poi_00003563" },
+                    { "n": "战争传奇", "v": "poi_00003493" },
+                    { "n": "甜虐爱情", "v": "poi_00003431" },
+                    { "n": "女性题材", "v": "poi_00004517,poi_00003399" },
+                    { "n": "家长里短", "v": "poi_00003540" },
+                    { "n": "婚姻生活", "v": "poi_00003610" },
+                    { "n": "超能力", "v": "poi_00004921" },
+                    { "n": "都市生活", "v": "poi_00003639" },
+                    { "n": "失忆", "v": "poi_00004435" },
+                    { "n": "偶像爱情", "v": "poi_00003363" },
+                    { "n": "闪婚", "v": "poi_00004451" },
+                    { "n": "系统流", "v": "poi_00004278" },
+                    { "n": "生活喜剧", "v": "poi_00003375" },
+                    { "n": "都市爱情", "v": "poi_00003641" },
+                    { "n": "轻喜剧", "v": "poi_00003455" },
+                    { "n": "职场剧", "v": "poi_00003312" },
+                    { "n": "契约恋爱", "v": "poi_00004507" },
+                    { "n": "情感纠葛", "v": "poi_00004398" },
+                    { "n": "英雄成长", "v": "poi_00003297" },
+                    { "n": "家庭喜剧", "v": "poi_00003542" },
+                    { "n": "乡村生活", "v": "poi_00004312" },
+                    { "n": "男性题材", "v": "poi_00003468" },
+                    { "n": "末日题材", "v": "poi_00003472" },
+                    { "n": "逆袭", "v": "poi_00004496" },
+                    { "n": "警匪刑侦", "v": "poi_00003496" }
+                ]
+            }
+        ],
+        "movie": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新", "v": "83" },
+                    { "n": "高分好评", "v": "81" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "类型",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "动作", "v": "4" },
+                    { "n": "喜剧", "v": "3" },
+                    { "n": "爱情", "v": "5" },
+                    { "n": "科幻", "v": "12" },
+                    { "n": "犯罪", "v": "6" },
+                    { "n": "冒险", "v": "7" },
+                    { "n": "恐怖", "v": "11" },
+                    { "n": "动画", "v": "15" },
+                    { "n": "战争", "v": "8" },
+                    { "n": "悬疑", "v": "10" },
+                    { "n": "灾难", "v": "25" },
+                    { "n": "青春", "v": "26" }
+                ]
+            },
+            {
+                "key": "ipay",
+                "name": "免费/VIP",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "1" },
+                    { "n": "会员", "v": "8" },
+                    { "n": "付费", "v": "4" }
+                ]
+            },
+            {
+                "key": "iarea",
+                "name": "地区",
+                "value": [
+                    { "n": "地区", "v": "-1" },
+                    { "n": "内地", "v": "100024" },
+                    { "n": "中国香港", "v": "100025" },
+                    { "n": "中国台湾", "v": "100026" },
+                    { "n": "美国", "v": "100029" },
+                    { "n": "日本", "v": "100027" },
+                    { "n": "韩国", "v": "100028" },
+                    { "n": "泰国", "v": "100031" },
+                    { "n": "印度", "v": "100030" },
+                    { "n": "英国", "v": "15" },
+                    { "n": "法国", "v": "16" },
+                    { "n": "德国", "v": "17" },
+                    { "n": "加拿大", "v": "18" },
+                    { "n": "西班牙", "v": "19" },
+                    { "n": "意大利", "v": "20" },
+                    { "n": "澳大利亚", "v": "21" },
+                    { "n": "其他", "v": "100033" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年份",
+                "value": [
+                    { "n": "年份", "v": "-1" },
+                    { "n": "即将上线", "v": "999" },
+                    { "n": "2026", "v": "2026" },
+                    { "n": "2025", "v": "2025" },
+                    { "n": "2024", "v": "2024" },
+                    { "n": "2023", "v": "2023" },
+                    { "n": "2022", "v": "2022" },
+                    { "n": "2021", "v": "2021" },
+                    { "n": "2020", "v": "2020" },
+                    { "n": "2019", "v": "20" },
+                    { "n": "2018", "v": "2018" },
+                    { "n": "2017", "v": "1" },
+                    { "n": "2016", "v": "2" },
+                    { "n": "2015", "v": "3" },
+                    { "n": "2014", "v": "4" },
+                    { "n": "2013-2011", "v": "5" },
+                    { "n": "2010-2006", "v": "6" },
+                    { "n": "2005-2000", "v": "7" },
+                    { "n": "90年代", "v": "8" },
+                    { "n": "80年代", "v": "9" },
+                    { "n": "其他", "v": "10" }
+                ]
+            },
+            {
+                "key": "recommend_2",
+                "name": "影人推荐",
+                "value": [
+                    { "n": "影人", "v": "-1" },
+                    { "n": "惠英红", "v": "poi_00066580" },
+                    { "n": "张学友", "v": "poi_00262813" },
+                    { "n": "邓超", "v": "poi_00098551" },
+                    { "n": "方中信", "v": "poi_00066978" },
+                    { "n": "梁朝伟", "v": "poi_00054039" },
+                    { "n": "吴彦祖", "v": "poi_00082511" },
+                    { "n": "张曼玉", "v": "poi_00098903" },
+                    { "n": "舒淇", "v": "poi_00066697" },
+                    { "n": "黄渤", "v": "poi_00066936" },
+                    { "n": "周润发", "v": "poi_00066710" },
+                    { "n": "陈小春", "v": "poi_00053579" },
+                    { "n": "刘青云", "v": "poi_00114655" },
+                    { "n": "甄子丹", "v": "poi_00066646" },
+                    { "n": "张家辉", "v": "poi_00066654" },
+                    { "n": "成龙", "v": "poi_00098553" },
+                    { "n": "林家栋", "v": "poi_00088628" },
+                    { "n": "刘德华", "v": "poi_00114921" },
+                    { "n": "古天乐", "v": "poi_00053652" },
+                    { "n": "吴镇宇", "v": "poi_00114400" },
+                    { "n": "洪金宝", "v": "poi_00114866" },
+                    { "n": "贾冰", "v": "poi_00304923" },
+                    { "n": "王晶", "v": "poi_00300945" },
+                    { "n": "周星驰", "v": "poi_00098650" },
+                    { "n": "吴君如", "v": "poi_00053651" },
+                    { "n": "葛优", "v": "poi_00115025" },
+                    { "n": "梁家辉", "v": "poi_00099216" },
+                    { "n": "任达华", "v": "poi_00114686" },
+                    { "n": "吴京", "v": "poi_00304777" },
+                    { "n": "吴孟达", "v": "poi_00082366" },
+                    { "n": "周冬雨", "v": "poi_00066713" },
+                    { "n": "郭富城", "v": "poi_00053945" },
+                    { "n": "沈腾", "v": "poi_00218057" },
+                    { "n": "王宝强", "v": "poi_00082363" },
+                    { "n": "樊少皇", "v": "poi_00098511" },
+                    { "n": "马丽", "v": "poi_00240297" },
+                    { "n": "李连杰", "v": "poi_00066707" },
+                    { "n": "黄晓明", "v": "poi_00218065" },
+                    { "n": "王迅", "v": "poi_00262452" },
+                    { "n": "马特·达蒙", "v": "poi_00099113" },
+                    { "n": "郑则仕", "v": "poi_00262056" }
+                ]
+            },
+            {
+                "key": "producer",
+                "name": "出品方",
+                "value": [
+                    { "n": "出品", "v": "-1" },
+                    { "n": "腾讯出品", "v": "1" },
+                    { "n": "索尼", "v": "2" },
+                    { "n": "派拉蒙", "v": "3" },
+                    { "n": "迪士尼", "v": "4" },
+                    { "n": "环球", "v": "5" },
+                    { "n": "华谊", "v": "6" },
+                    { "n": "华纳", "v": "7" },
+                    { "n": "光线", "v": "8" },
+                    { "n": "BBC", "v": "10" },
+                    { "n": "20世纪影业", "v": "11" },
+                    { "n": "开心麻花", "v": "12" }
+                ]
+            },
+            {
+                "key": "recommend_1",
+                "name": "细分类型",
+                "value": [
+                    { "n": "全部", "v": "-1" },
+                    { "n": "东方玄幻", "v": "poi_00003596" },
+                    { "n": "武侠江湖", "v": "poi_00004285,poi_00003355" },
+                    { "n": "奇幻爱情", "v": "poi_00003396" },
+                    { "n": "视效炸裂", "v": "poi_00005034" },
+                    { "n": "真实事件改编", "v": "poi_00003317" },
+                    { "n": "甜虐爱情", "v": "poi_00003464" },
+                    { "n": "中国台湾", "v": "poi_00309106" },
+                    { "n": "超能力", "v": "poi_00004921" },
+                    { "n": "爱情喜剧", "v": "poi_00003660" },
+                    { "n": "口碑佳作", "v": "poi_00004984,poi_00004993" },
+                    { "n": "动画电影", "v": "poi_00003595" },
+                    { "n": "黑色喜剧", "v": "poi_00004731" },
+                    { "n": "科幻冒险", "v": "poi_00003524" },
+                    { "n": "友情", "v": "poi_00004242" },
+                    { "n": "科幻动作", "v": "poi_00003525" },
+                    { "n": "正邪对抗", "v": "poi_00004141" },
+                    { "n": "合家欢", "v": "poi_00003555" },
+                    { "n": "文艺片", "v": "poi_00003418" },
+                    { "n": "奇幻冒险", "v": "poi_00003395" },
+                    { "n": "奇幻喜剧", "v": "poi_00003458" },
+                    { "n": "亲情", "v": "poi_00004482" },
+                    { "n": "日本电影", "v": "poi_00309103" },
+                    { "n": "中国香港", "v": "poi_00309009" },
+                    { "n": "青春片", "v": "poi_00003457" },
+                    { "n": "动作喜剧", "v": "poi_00003642" }
+                ]
+            },
+            {
+                "key": "characteristic",
+                "name": "院线/网络",
+                "value": [
+                    { "n": "其他", "v": "-1" },
+                    { "n": "院线电影", "v": "1" },
+                    { "n": "网络电影", "v": "2" },
+                    { "n": "独播", "v": "5" },
+                    { "n": "原声", "v": "8" },
+                    { "n": "粤语", "v": "9" },
+                    { "n": "获奖佳片", "v": "6" }
+                ]
+            }
+        ],
+        "variety": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最近更新", "v": "23" },
+                    { "n": "高分好评", "v": "85" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "类型",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "游戏", "v": "10" },
+                    { "n": "脱口秀", "v": "2" },
+                    { "n": "音乐舞台", "v": "11" },
+                    { "n": "情感", "v": "12" },
+                    { "n": "生活", "v": "22" },
+                    { "n": "职场", "v": "20" },
+                    { "n": "喜剧", "v": "14" },
+                    { "n": "美食", "v": "19" },
+                    { "n": "潮流运动", "v": "21" },
+                    { "n": "竞技", "v": "24" },
+                    { "n": "影视", "v": "16" },
+                    { "n": "电竞", "v": "15" },
+                    { "n": "推理", "v": "25" },
+                    { "n": "访谈", "v": "3" },
+                    { "n": "亲子", "v": "17" },
+                    { "n": "文化", "v": "26" },
+                    { "n": "互动", "v": "23" },
+                    { "n": "晚会", "v": "6" },
+                    { "n": "资讯", "v": "7" }
+                ]
+            },
+            {
+                "key": "ipay",
+                "name": "资费",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "1" },
+                    { "n": "会员", "v": "6" }
+                ]
+            },
+            {
+                "key": "exclusive",
+                "name": "自制/独播",
+                "value": [
+                    { "n": "出品", "v": "-1" },
+                    { "n": "腾讯自制", "v": "1" },
+                    { "n": "独播", "v": "2" }
+                ]
+            },
+            {
+                "key": "iarea",
+                "name": "地区",
+                "value": [
+                    { "n": "地区", "v": "-1" },
+                    { "n": "国内", "v": "1" },
+                    { "n": "海外", "v": "2" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年份",
+                "value": [
+                    { "n": "年份", "v": "-1" },
+                    { "n": "2026", "v": "2026" },
+                    { "n": "2025", "v": "2025" },
+                    { "n": "2024", "v": "2024" },
+                    { "n": "2023", "v": "2023" },
+                    { "n": "2022", "v": "2022" },
+                    { "n": "2021", "v": "2021" },
+                    { "n": "2020", "v": "50" },
+                    { "n": "2019", "v": "7" },
+                    { "n": "2018", "v": "1" },
+                    { "n": "2017", "v": "2" },
+                    { "n": "2016", "v": "3" },
+                    { "n": "2015", "v": "4" },
+                    { "n": "2014", "v": "5" },
+                    { "n": "2013", "v": "6" },
+                    { "n": "2012", "v": "2012" },
+                    { "n": "2011", "v": "2011" },
+                    { "n": "2010", "v": "2010" },
+                    { "n": "更早", "v": "99" }
+                ]
+            },
+            {
+                "key": "recommend_3",
+                "name": "明星推荐",
+                "value": [
+                    { "n": "明星", "v": "-1" },
+                    { "n": "胡彦斌", "v": "poi_00284459" },
+                    { "n": "黄渤", "v": "poi_00066936" },
+                    { "n": "鹿晗", "v": "poi_00240432" },
+                    { "n": "周震南", "v": "poi_00240344" },
+                    { "n": "李诞", "v": "poi_00240354" },
+                    { "n": "邓超", "v": "poi_00098551" },
+                    { "n": "李晨", "v": "poi_00053566" },
+                    { "n": "刘宇宁", "v": "poi_00240161" },
+                    { "n": "大张伟", "v": "poi_00283791" },
+                    { "n": "贾玲", "v": "poi_00283684" },
+                    { "n": "杨超越", "v": "poi_00262429" },
+                    { "n": "汪苏泷", "v": "poi_00218332" },
+                    { "n": "关晓彤", "v": "poi_00114918" },
+                    { "n": "宋小宝", "v": "poi_00262456" },
+                    { "n": "周深", "v": "poi_00262812" },
+                    { "n": "孟子义", "v": "poi_00066942" },
+                    { "n": "沙溢", "v": "poi_00217999" },
+                    { "n": "陈赫", "v": "poi_00240431" },
+                    { "n": "刘宇", "v": "poi_00207343" },
+                    { "n": "沈腾", "v": "poi_00218057" },
+                    { "n": "郑恺", "v": "poi_00283687" },
+                    { "n": "徐志胜", "v": "poi_00325852" },
+                    { "n": "杨迪", "v": "poi_00066715" },
+                    { "n": "范丞丞", "v": "poi_00304895" },
+                    { "n": "魏大勋", "v": "poi_00082371" },
+                    { "n": "张杰", "v": "poi_00304944" },
+                    { "n": "张远", "v": "poi_00262491" },
+                    { "n": "希林娜依·高", "v": "poi_00283400" },
+                    { "n": "毛不易", "v": "poi_00217967" },
+                    { "n": "王祖蓝", "v": "poi_00240333" },
+                    { "n": "张大大", "v": "poi_00283944" },
+                    { "n": "李雪琴", "v": "poi_00262797" },
+                    { "n": "岳云鹏", "v": "poi_00283787" },
+                    { "n": "柳岩", "v": "poi_00218377" },
+                    { "n": "杨幂", "v": "poi_00082402" },
+                    { "n": "李宇春", "v": "poi_00240221" },
+                    { "n": "蔡明", "v": "poi_00304848" },
+                    { "n": "杜海涛", "v": "poi_00283905" },
+                    { "n": "金靖", "v": "poi_00284425" }
+                ]
+            }
+        ],
+        "doco": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新", "v": "74" },
+                    { "n": "高分好评", "v": "85" }
+                ]
+            },
+            {
+                "key": "itrailer",
+                "name": "出品机构",
+                "value": [
+                    { "n": "出品", "v": "-1" },
+                    { "n": "腾讯出品", "v": "15" },
+                    { "n": "央视", "v": "8" },
+                    { "n": "BBC", "v": "1" },
+                    { "n": "国家地理", "v": "4" },
+                    { "n": "探索频道", "v": "3174" },
+                    { "n": "HBO", "v": "3175" },
+                    { "n": "NHK", "v": "2" },
+                    { "n": "ITV", "v": "3530" },
+                    { "n": "历史频道", "v": "7" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "分类",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "自然", "v": "4" },
+                    { "n": "美食", "v": "10" },
+                    { "n": "社会", "v": "3" },
+                    { "n": "人文", "v": "6" },
+                    { "n": "历史", "v": "1" },
+                    { "n": "军事", "v": "2" },
+                    { "n": "科技", "v": "8" },
+                    { "n": "财经", "v": "14" },
+                    { "n": "探险", "v": "15" },
+                    { "n": "罪案", "v": "7" },
+                    { "n": "竞技", "v": "12" },
+                    { "n": "旅游", "v": "11" }
+                ]
+            },
+            {
+                "key": "iregion",
+                "name": "地区",
+                "value": [
+                    { "n": "地区", "v": "0" },
+                    { "n": "国内", "v": "1" },
+                    { "n": "国外", "v": "2" }
+                ]
+            },
+            {
+                "key": "pay",
+                "name": "资费",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "1" },
+                    { "n": "会员", "v": "2" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年份",
+                "value": [
+                    { "n": "年份", "v": "-1" },
+                    { "n": "2026", "v": "2026" },
+                    { "n": "2025", "v": "2025" },
+                    { "n": "2024", "v": "1" },
+                    { "n": "2023", "v": "2" },
+                    { "n": "2022", "v": "3" },
+                    { "n": "2021", "v": "4" },
+                    { "n": "2020", "v": "5" },
+                    { "n": "2019-2015", "v": "6" },
+                    { "n": "2014-2010", "v": "7" },
+                    { "n": "2009-2005", "v": "8" },
+                    { "n": "更早", "v": "9" }
+                ]
+            },
+            {
+                "key": "recommend",
+                "name": "推荐",
+                "value": [
+                    { "n": "为你推荐", "v": "-1" },
+                    { "n": "历史研究", "v": "poi_00004559" },
+                    { "n": "未解之谜", "v": "poi_00004331" },
+                    { "n": "地域文化", "v": "poi_00004795" },
+                    { "n": "中国文化", "v": "poi_00004127" },
+                    { "n": "动物生存", "v": "poi_00004858" },
+                    { "n": "人物传记", "v": "poi_00003388" },
+                    { "n": "风景欣赏", "v": "poi_00004767" },
+                    { "n": "袒露心声", "v": "poi_00343449" },
+                    { "n": "饮食文化", "v": "poi_00004182" },
+                    { "n": "地方美食", "v": "poi_00004868" },
+                    { "n": "文物", "v": "poi_00004328" },
+                    { "n": "文学品读", "v": "poi_00004327" },
+                    { "n": "风土人情", "v": "poi_00004765" },
+                    { "n": "传统文化", "v": "poi_00004910" },
+                    { "n": "人文风貌", "v": "poi_00004462" },
+                    { "n": "美食制作", "v": "poi_00004548" },
+                    { "n": "口碑佳作", "v": "poi_00004984" },
+                    { "n": "冷知识", "v": "poi_00343602" },
+                    { "n": "动物科普", "v": "poi_00004787" },
+                    { "n": "科技发展", "v": "poi_00004648" },
+                    { "n": "动物行为", "v": "poi_00004789" },
+                    { "n": "历史科普", "v": "poi_00004561" },
+                    { "n": "画面精美", "v": "poi_00005060" },
+                    { "n": "动物世界", "v": "poi_00004857" },
+                    { "n": "动物研究", "v": "poi_00004856" },
+                    { "n": "人物故事", "v": "poi_00003387" },
+                    { "n": "中国史", "v": "poi_00004211" },
+                    { "n": "宇宙探秘", "v": "poi_00004171" },
+                    { "n": "天文学", "v": "poi_00004351" },
+                    { "n": "世界史", "v": "poi_00004427" },
+                    { "n": "名人访谈", "v": "poi_00003505" },
+                    { "n": "访谈节目", "v": "poi_00003575" },
+                    { "n": "考古发掘", "v": "poi_00002949" },
+                    { "n": "战争史", "v": "poi_00381870" },
+                    { "n": "自然环境", "v": "poi_00004114" },
+                    { "n": "动物家族", "v": "poi_00004788" },
+                    { "n": "人生百态", "v": "poi_00004467" },
+                    { "n": "社会话题", "v": "poi_00003444" },
+                    { "n": "野外生存", "v": "poi_00004256" },
+                    { "n": "生存技能", "v": "poi_00004445" }
+                ]
+            }
+        ],
+        "cartoon": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新", "v": "83" },
+                    { "n": "好评", "v": "81" }
+                ]
+            },
+            {
+                "key": "iarea",
+                "name": "地区",
+                "value": [
+                    { "n": "地区", "v": "-1" },
+                    { "n": "内地", "v": "1" },
+                    { "n": "日本", "v": "2" },
+                    { "n": "欧美", "v": "3" },
+                    { "n": "其他", "v": "4" }
+                ]
+            },
+            {
+                "key": "ipay",
+                "name": "免费/VIP",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "867" },
+                    { "n": "会员", "v": "6" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "类型",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "玄幻", "v": "9" },
+                    { "n": "科幻", "v": "4" },
+                    { "n": "奇幻", "v": "21" },
+                    { "n": "武侠", "v": "13" },
+                    { "n": "仙侠", "v": "23" },
+                    { "n": "都市", "v": "24" },
+                    { "n": "恋爱", "v": "7" },
+                    { "n": "搞笑", "v": "1" },
+                    { "n": "冒险", "v": "2" },
+                    { "n": "悬疑", "v": "17" },
+                    { "n": "竞技", "v": "20" },
+                    { "n": "日常", "v": "15" },
+                    { "n": "真人", "v": "18" },
+                    { "n": "治愈", "v": "25" },
+                    { "n": "游戏", "v": "26" },
+                    { "n": "异能", "v": "27" },
+                    { "n": "历史", "v": "19" },
+                    { "n": "古风", "v": "28" },
+                    { "n": "智斗", "v": "29" },
+                    { "n": "恐怖", "v": "30" },
+                    { "n": "美食", "v": "31" },
+                    { "n": "音乐", "v": "32" },
+                    { "n": "其他", "v": "12" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年份",
+                "value": [
+                    { "n": "年份", "v": "-1" },
+                    { "n": "2026", "v": "2026" },
+                    { "n": "2025", "v": "2025" },
+                    { "n": "2024", "v": "2024" },
+                    { "n": "2023", "v": "2023" },
+                    { "n": "2022", "v": "2022" },
+                    { "n": "2021", "v": "2021" },
+                    { "n": "2020", "v": "50" },
+                    { "n": "2019", "v": "11" },
+                    { "n": "2018", "v": "2018" },
+                    { "n": "2017", "v": "2017" },
+                    { "n": "2016", "v": "1" },
+                    { "n": "2015", "v": "2" },
+                    { "n": "2014", "v": "3" },
+                    { "n": "2013", "v": "4" },
+                    { "n": "2012", "v": "5" },
+                    { "n": "2011", "v": "6" },
+                    { "n": "00年代", "v": "7" },
+                    { "n": "90年代", "v": "8" },
+                    { "n": "80年代", "v": "9" },
+                    { "n": "更早", "v": "10" }
+                ]
+            },
+            {
+                "key": "anime_status",
+                "name": "连载/完结",
+                "value": [
+                    { "n": "状态", "v": "-1" },
+                    { "n": "即将上线", "v": "46" },
+                    { "n": "更新中", "v": "44" },
+                    { "n": "已完结", "v": "45" }
+                ]
+            },
+            {
+                "key": "item",
+                "name": "3D/2D",
+                "value": [
+                    { "n": "画风", "v": "1" },
+                    { "n": "3D动画", "v": "2" },
+                    { "n": "2D动画", "v": "3" },
+                    { "n": "特摄", "v": "4" },
+                    { "n": "其他", "v": "5" }
+                ]
+            }
+        ],
+        "child": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新", "v": "76" },
+                    { "n": "好评", "v": "20" }
+                ]
+            },
+            {
+                "key": "iyear",
+                "name": "年龄",
+                "value": [
+                    { "n": "年龄", "v": "-1" },
+                    { "n": "0-3岁", "v": "1" },
+                    { "n": "4-6岁", "v": "2" },
+                    { "n": "7-9岁", "v": "3" },
+                    { "n": "10岁以上", "v": "4" },
+                    { "n": "全年龄", "v": "7" }
+                ]
+            },
+            {
+                "key": "all",
+                "name": "全部",
+                "value": [
+                    { "n": "全部", "v": "-1" },
+                    { "n": "叫早·哄睡", "v": "1" },
+                    { "n": "入园", "v": "9" },
+                    { "n": "幼小衔接", "v": "18" },
+                    { "n": "出行工具", "v": "16" },
+                    { "n": "恐龙", "v": "6" },
+                    { "n": "玩具节目", "v": "10" },
+                    { "n": "安全", "v": "12" },
+                    { "n": "行为习惯", "v": "14" },
+                    { "n": "情商教育", "v": "17" },
+                    { "n": "儿歌·童谣", "v": "2" },
+                    { "n": "绘本·故事", "v": "3" },
+                    { "n": "颜色", "v": "4" },
+                    { "n": "汽车", "v": "5" },
+                    { "n": "百科", "v": "13" },
+                    { "n": "早教", "v": "7" },
+                    { "n": "德智体", "v": "19" },
+                    { "n": "动画", "v": "20" },
+                    { "n": "真人剧", "v": "21" },
+                    { "n": "童年记忆", "v": "22" },
+                    { "n": "科普", "v": "23" },
+                    { "n": "英语", "v": "15" },
+                    { "n": "创意玩耍", "v": "8" },
+                    { "n": "国学", "v": "11" },
+                    { "n": "搞笑", "v": "25" },
+                    { "n": "优质佳作", "v": "26" },
+                    { "n": "学科内容", "v": "24" }
+                ]
+            },
+            {
+                "key": "ipay",
+                "name": "免费/VIP",
+                "value": [
+                    { "n": "资费", "v": "-1" },
+                    { "n": "免费", "v": "1" },
+                    { "n": "会员", "v": "2" }
+                ]
+            },
+            {
+                "key": "itype",
+                "name": "类型",
+                "value": [
+                    { "n": "类型", "v": "-1" },
+                    { "n": "磨耳朵", "v": "22" },
+                    { "n": "涨知识", "v": "23" },
+                    { "n": "冒险", "v": "10" },
+                    { "n": "儿歌", "v": "1" },
+                    { "n": "交通工具", "v": "11" },
+                    { "n": "益智早教", "v": "2" },
+                    { "n": "玩具", "v": "4" },
+                    { "n": "魔幻·科幻", "v": "12" },
+                    { "n": "动物", "v": "13" },
+                    { "n": "真人·特摄", "v": "14" },
+                    { "n": "家长甄选", "v": "17" },
+                    { "n": "动画电影", "v": "20" },
+                    { "n": "科普纪录片", "v": "21" }
+                ]
+            },
+            {
+                "key": "gender",
+                "name": "性别",
+                "value": [
+                    { "n": "性别", "v": "-1" },
+                    { "n": "女孩", "v": "1" },
+                    { "n": "男孩", "v": "2" }
+                ]
+            },
+            {
+                "key": "language",
+                "name": "语言",
+                "value": [
+                    { "n": "语言", "v": "-1" },
+                    { "n": "普通话版", "v": "3" },
+                    { "n": "英文版", "v": "1" }
+                ]
+            },
+            {
+                "key": "child_ip",
+                "name": "动画明星",
+                "value": [
+                    { "n": "动画明星", "v": "-1" },
+                    { "n": "小猪佩奇", "v": "1" },
+                    { "n": "汪汪队", "v": "2" },
+                    { "n": "猪猪侠", "v": "3" },
+                    { "n": "喜羊羊", "v": "4" },
+                    { "n": "乐迪", "v": "5" },
+                    { "n": "米小圈", "v": "6" },
+                    { "n": "米奇", "v": "14" },
+                    { "n": "舒克贝塔", "v": "7" },
+                    { "n": "猫和老鼠", "v": "8" },
+                    { "n": "海绵宝宝", "v": "9" },
+                    { "n": "芭比", "v": "10" },
+                    { "n": "叶罗丽", "v": "11" },
+                    { "n": "开心超人", "v": "12" },
+                    { "n": "小马宝莉", "v": "13" }
+                ]
+            }
+        ],
+        "mini_series": [
+            {
+                "key": "sort",
+                "name": "排序",
+                "value": [
+                    { "n": "最热", "v": "75" },
+                    { "n": "最新上架", "v": "76" },
+                    { "n": "限免中", "v": "90" }
+                ]
+            },
+            {
+                "key": "prefer",
+                "name": "偏好",
+                "value": [
+                    { "n": "偏好", "v": "-1" },
+                    { "n": "男频", "v": "2" },
+                    { "n": "女频", "v": "1" }
+                ]
+            },
+            {
+                "key": "story",
+                "name": "故事背景",
+                "value": [
+                    { "n": "故事背景", "v": "-1" },
+                    { "n": "古装爱情", "v": "1" },
+                    { "n": "都市爱情", "v": "2" },
+                    { "n": "都市奇幻", "v": "3" },
+                    { "n": "古装权谋", "v": "5" },
+                    { "n": "年代", "v": "6" },
+                    { "n": "青春", "v": "8" },
+                    { "n": "职场", "v": "10" },
+                    { "n": "民国", "v": "11" },
+                    { "n": "末日", "v": "12" },
+                    { "n": "乡村", "v": "15" },
+                    { "n": "悬疑推理", "v": "18" },
+                    { "n": "玄幻", "v": "19" },
+                    { "n": "喜剧", "v": "21" }
+                ]
+            },
+            {
+                "key": "identity",
+                "name": "身份人设",
+                "value": [
+                    { "n": "身份人设", "v": "-1" },
+                    { "n": "总裁", "v": "1" },
+                    { "n": "大女主", "v": "2" },
+                    { "n": "战神", "v": "3" },
+                    { "n": "萌娃", "v": "4" },
+                    { "n": "神医", "v": "5" },
+                    { "n": "落难千金", "v": "6" },
+                    { "n": "赘婿", "v": "7" },
+                    { "n": "神豪", "v": "8" },
+                    { "n": "大男主", "v": "9" },
+                    { "n": "女帝", "v": "10" },
+                    { "n": "皇后王妃", "v": "11" },
+                    { "n": "青梅竹马", "v": "13" },
+                    { "n": "欢喜冤家", "v": "16" },
+                    { "n": "大叔", "v": "24" },
+                    { "n": "小人物", "v": "28" },
+                    { "n": "团宠", "v": "29" }
+                ]
+            },
+            {
+                "key": "attraction",
+                "name": "主要看点",
+                "value": [
+                    { "n": "主要看点", "v": "-1" },
+                    { "n": "穿越", "v": "3" },
+                    { "n": "重生", "v": "4" },
+                    { "n": "逆袭", "v": "5" },
+                    { "n": "家庭伦理", "v": "6" },
+                    { "n": "虐心", "v": "7" },
+                    { "n": "曲折爱情", "v": "8" },
+                    { "n": "破镜重圆", "v": "9" },
+                    { "n": "马甲", "v": "10" },
+                    { "n": "异能", "v": "11" },
+                    { "n": "甜宠爱情", "v": "12" },
+                    { "n": "奇幻爱情", "v": "13" },
+                    { "n": "闪婚", "v": "15" },
+                    { "n": "系统流", "v": "16" },
+                    { "n": "传承觉醒", "v": "19" },
+                    { "n": "亲情", "v": "20" },
+                    { "n": "宅门风云", "v": "21" },
+                    { "n": "家族恩怨", "v": "22" },
+                    { "n": "身份之谜", "v": "23" },
+                    { "n": "追妻", "v": "25" },
+                    { "n": "虐渣复仇", "v": "29" },
+                    { "n": "权力争夺", "v": "47" },
+                    { "n": "恐怖", "v": "49" },
+                    { "n": "娱乐圈", "v": "88" },
+                    { "n": "脑洞", "v": "89" }
+                ]
+            }
+        ]
+    },
+    headers: {
+        'User-Agent': 'PC_UA'
+    },
+    timeout: 5000,
+    cate_exclude: '会员|游戏|全部',
+  	class_name: '腾讯电影&腾讯电视剧&腾讯短剧&腾讯综艺&腾讯动漫&腾讯少儿&腾讯纪录片',
+    class_url: 'movie&tv&mini_series&variety&cartoon&child&doco',
+    limit: 20,
+    play_parse: true,
+    lazy: $js.toString(() => {
+        try {
+            let bata = JSON.parse(response);
+            log(bata)
+            if (bata.url.includes("http")) {
+                input = {
+                    header: {
+                        'User-Agent': ""
+                    },
+                    parse: 0,
+                    url: bata.url,
+                    jx: 0,
+                    danmaku: 'http://127.0.0.1:9978/proxy?do=danmu&site=js&url=' + input.split("?")[0]
+                };
+            } else {
+                input = {
+                    header: {
+                        'User-Agent': ""
+                    },
+                    parse: 0,
+                    url: input.split("?")[0],
+                    jx: 1,
+                    danmaku: 'http://127.0.0.1:9978/proxy?do=danmu&site=js&url=' + input.split("?")[0]
+                };
+            }
+        } catch {
+            input = {
+                header: {
+                    'User-Agent': ""
+                },
+                parse: 0,
+                url: input.split("?")[0],
+                jx: 1,
+                danmaku: 'http://127.0.0.1:9978/proxy?do=danmu&site=js&url=' + input.split("?")[0]
+            };
+        }
+    }),
+
+    推荐: $js.toString(() => {
+        let d = [];
+        let channelMap = {
+            'movie': '100173', 'tv': '100113', 'mini_series': '120188',
+            'variety': '100109', 'cartoon': '100119', 'child': '100150', 'doco': '100105'
+        };
+        let recommendChannels = ['movie', 'tv', 'cartoon', 'variety', 'doco'];
+        recommendChannels.forEach(function(ch) {
+            let channelId = channelMap[ch];
+            let apiUrl = 'https://pbaccess.video.qq.com/trpc.multi_vector_layout.mvl_controller.MVLPageHTTPService/getMVLPage?&vversion_platform=2';
+            let requestBody = JSON.stringify({
+                page_params: {
+                    page_type: 'operation',
+                    page_id: 'channel_list',
+                    channel_id: channelId,
+                    filter_params: 'sort=75'
+                }
+            });
+            try {
+                let html = request(apiUrl, {
+                    body: requestBody,
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
+                        'Content-Type': 'application/json',
+                        'Origin': 'https://v.qq.com',
+                        'Referer': 'https://v.qq.com/tv-series-list/v-index.html'
+                    },
+                    method: 'POST'
+                });
+                let json = JSON.parse(html);
+                if (json.ret === 0 && json.data) {
+                    let modules = json.data.modules || {};
+                    let normalCards = (modules.normal || {}).cards || [];
+                    normalCards.forEach(function(card) {
+                        let cl = card.children_list || {};
+                        if (cl.poster_card && cl.poster_card.cards) {
+                            let items = cl.poster_card.cards || [];
+                            items.slice(0, 5).forEach(function(item) {
+                                if (item.params) {
+                                    let p = item.params;
+                                    let cid = p.cid || '';
+                                    let title = p.title || '';
+                                    let img = p.new_pic_hz || p.new_pic_vt || '';
+                                    if (img && img.startsWith('//')) img = 'https:' + img;
+                                    if (img && img.endsWith('/')) img = img + '0';
+                                    let desc = p.episode_updated || p.marklabel_0_prime_text || '';
+                                    if (cid && title) {
+                                        d.push({ title: title, img: img, desc: desc, url: cid });
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (e) {}
+        });
+        setResult(d);
+    }),
+    一级: $js.toString(() => {
+        let d = [];
+        let fyclass = MY_CATE;
+        let fypage = MY_PAGE;
+        let fl = MY_FL;
+
+        if (fyclass === 'mini_series') {
+            let apiUrl = 'https://pbaccess.video.qq.com/trpc.vector_layout.page_view.PageService/getPage?video_appid=3000010&vversion_platform=2';
+            
+            let filterParts = [];
+            if (fl.prefer) filterParts.push('prefer=' + fl.prefer);
+            if (fl.identity) filterParts.push('identity=' + fl.identity);
+            if (fl.attraction) filterParts.push('attraction=' + fl.attraction);
+            if (fl.story) filterParts.push('story=' + fl.story);
+            let filterValue = filterParts.length > 0 ? filterParts.join('&') : 'sort=75';
+
+            let pageContext = null;
+            let cacheKey = 'mini_series_ctx_' + filterValue;
+            
+            if (fypage > 1) {
+                try {
+                    let cachedContext = storage0.getItem(cacheKey);
+                    if (cachedContext) {
+                        let contextObj = JSON.parse(cachedContext);
+                        if (contextObj.page === fypage - 1 && contextObj.nextContext) {
+                            pageContext = contextObj.nextContext;
+                        } else if (fypage === 1) {
+                            pageContext = null;
+                        }
+                    }
+                } catch (e) {
+                    log('读取缓存失败: ' + e.message);
+                }
+            } else {
+                try {
+                    storage0.setItem(cacheKey, '');
+                } catch (e) {}
+            }
+
+            let requestBody = {
+                "page_params": {
+                    "page_type": "channel",
+                    "page_id": "120188",
+                    "scene": "channel",
+                    "new_mark_label_enabled": "1",
+                    "vl_to_mvl": "1",
+                    "free_watch_trans_info": "{\"ad_frequency_control_time_list\":{}}",
+                    "ad_exp_ids": "100000",
+                    "skip_privacy_types": "0",
+                    "support_click_scan": "1"
+                },
+                "page_bypass_params": {
+                    "params": {
+                        "platform_id": "2",
+                        "caller_id": "3000010",
+                        "data_mode": "default",
+                        "user_mode": "default",
+                        "page_type": "channel",
+                        "page_id": "120188",
+                        "scene": "channel",
+                        "new_mark_label_enabled": "1"
+                    },
+                    "scene": "channel",
+                    "app_version": ""
+                },
+                "page_context": pageContext
+            };
+
+            if (filterParts.length > 0) {
+                requestBody.page_bypass_params.params.filter_value = filterValue;
+            }
+
+            try {
+                let html = request(apiUrl, {
+                    body: JSON.stringify(requestBody),
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
+                        'Content-Type': 'application/json',
+                        'Origin': 'https://v.qq.com',
+                        'Referer': 'https://v.qq.com/channel/mini_series'
+                    },
+                    method: 'POST'
+                });
+
+                let json = JSON.parse(html);
+                
+                if (json.ret === 0 && json.data && json.data.CardList) {
+                    if (json.data.has_next_page && json.data.page_context) {
+                        try {
+                            storage0.setItem(cacheKey, JSON.stringify({
+                                page: fypage,
+                                nextContext: json.data.page_context
+                            }));
+                        } catch (e) {
+                            log('保存缓存失败: ' + e.message);
+                        }
+                    }
+
+                    json.data.CardList.forEach(function(card) {
+                        if (card.type === 'pc_hot_filter') {
+                            return;
+                        }
+                        
+                        if (card.type === '_eco_video_staggered' && card.children_list && card.children_list.card_list) {
+                            let cards = card.children_list.card_list.cards || [];
+                            cards.forEach(function(item) {
+                                if (item.type === '_eco_video_staggered_drama_item' && item.params) {
+                                    let params = item.params;
+                                    let cid = params.cid || '';
+                                    let posterInfo = {};
+                                    let markInfo = {};
+                                    
+                                    try { posterInfo = JSON.parse(params.poster || '{}'); } catch (e) {}
+                                    try { markInfo = JSON.parse(params.mark_label_list || '{}'); } catch (e) {}
+
+                                    let title = posterInfo.title || '';
+                                    let img = posterInfo.image_url || '';
+                                    
+                                  
+                                    if (img.startsWith('//')) {
+                                        img = 'https:' + img;
+                                    }
+                                    
+                                    let remarks = '';
+                                    if (markInfo.mark_label_list && markInfo.mark_label_list.length > 0) {
+                                        remarks = markInfo.mark_label_list[0].prime_text || '';
+                                    }
+
+                                    if (cid && title) {
+                                        d.push({
+                                            title: title,
+                                            img: img,
+                                            desc: remarks,
+                                            url: cid
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (e) {
+                log('短剧请求失败: ' + e.message);
+            }
+
+            setResult(d);
+        } else {
+            let channelMap = {
+                'movie': '100173', 'tv': '100113', 'variety': '100109',
+                'cartoon': '100119', 'child': '100150', 'doco': '100105'
+            };
+            let channelId = channelMap[fyclass] || '100173';
+            let apiUrl = 'https://pbaccess.video.qq.com/trpc.multi_vector_layout.mvl_controller.MVLPageHTTPService/getMVLPage?&vversion_platform=2';
+
+            let filterParts = [];
+            for (let key in fl) {
+                if (fl[key] && fl[key] !== '-1' && fl[key] !== 'undefined' && fl[key] !== undefined) {
+                    filterParts.push(key + '=' + fl[key]);
+                }
+            }
+            if (!filterParts.some(function(p) { return p.startsWith('sort='); })) {
+                filterParts.unshift('sort=75');
+            }
+            let filterParams = filterParts.join('&');
+
+            let ctxKey = fyclass + '_' + filterParams;
+            let offset = (MY_PAGE - 1) * 21;
+            let pageContext = {
+                "page_index": String(MY_PAGE),
+                "_ctrl_page_index": String(MY_PAGE),
+                "_ds_cli_6970df954e7a9803_poster_offset": String(offset),
+                "_ds_cli_6970df954e7a9803_poster_size": "21",
+                "_ctrl_showed_module_num": "1",
+                "_merger_mod_cnt": "1",
+                "sdk_page_ctx": '{"page_offset":1,"page_size":5,"used_module_num":1}',
+                "video_un_page_index": "1"
+            };
+
+            let requestBody = {
+                page_params: {
+                    page_type: 'operation',
+                    page_id: 'channel_list',
+                    channel_id: channelId,
+                    filter_params: filterParams
+                },
+                page_context: pageContext
+            };
+
+            try {
+                let html = request(apiUrl, {
+                    body: JSON.stringify(requestBody),
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
+                        'Content-Type': 'application/json',
+                        'Origin': 'https://v.qq.com',
+                        'Referer': 'https://v.qq.com/tv-series-list/v-index.html'
+                    },
+                    method: 'POST'
+                });
+
+                let json = JSON.parse(html);
+
+                if (json.ret === 0 && json.data) {
+                    let modules = json.data.modules || {};
+                    let normalCards = (modules.normal || {}).cards || [];
+                    normalCards.forEach(function(card) {
+                        let cl = card.children_list || {};
+                        if (cl.poster_card && cl.poster_card.cards) {
+                            cl.poster_card.cards.forEach(function(item) {
+                                if (item.params) {
+                                    let p = item.params;
+                                    let cid = p.cid || '';
+                                    let title = p.title || '';
+                                    let img = p.new_pic_hz || p.new_pic_vt || p.image_url || p.pic_540x304 || '';
+                                    if (img && img.startsWith('//')) img = 'https:' + img;
+                                    if (img && img.endsWith('/')) img = img + '0';
+                                    let desc = p.timelong || p.episode_updated || p.marklabel_0_prime_text || p.mz_sub_title || '';
+                                    if (cid && title) {
+                                        d.push({ title: title, img: img, desc: desc, url: cid });
+                                    }
+                                }
+                            });
+                        }
+                        if (cl.searchlist_card && cl.searchlist_card.cards) {
+                            cl.searchlist_card.cards.forEach(function(item) {
+                                if (item.params) {
+                                    let p = item.params;
+                                    let cid = p.cid || '';
+                                    let title = p.title || '';
+                                    let img = p.new_pic_hz || p.new_pic_vt || p.image_url || p.pic_540x304 || '';
+                                    if (img && img.startsWith('//')) img = 'https:' + img;
+                                    if (img && img.endsWith('/')) img = img + '0';
+                                    let desc = p.episode_updated || p.marklabel_0_prime_text || '';
+                                    if (cid && title) {
+                                        d.push({ title: title, img: img, desc: desc, url: cid });
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (e) {
+                log('请求失败: ' + e.message);
+            }
+
+            setResult(d);
+        }
+    }),
+    二级: $js.toString(() => {
+        VOD = {};
+        let d = [];
+        let video_list = [];
+        let video_lists = [];
+        let QZOutputJson;
+        let html = fetch(input, fetch_params);
+        let sourceId = /get_playsource/.test(input) ? input.match(/id=(\d*?)&/)[1] : input.split("cid=")[1];
+        let cid = sourceId;
+        
+        try {
+            let json = JSON.parse(html);
+            let vodPic = urljoin2(input, json.c.pic) || '';
+           
+            if (vodPic.startsWith('//')) vodPic = 'https:' + vodPic;
+            
+            VOD = {
+                vod_url: input,
+                vod_name: json.c.title,
+                type_name: json.typ.join(","),
+                vod_actor: json.nam.join(","),
+                vod_year: json.c.year,
+                vod_content: json.c.description,
+                vod_remarks: json.rec,
+                vod_pic: vodPic
+            }
+        } catch (e) {}
+        
+        if (/get_playsource/.test(input)) {
+            eval(html);
+            let indexList = QZOutputJson.PlaylistItem.indexList;
+            indexList.forEach(function(it) {
+                let dataUrl = "https://s.video.qq.com/get_playsource?id=" + sourceId + "&plat=2&type=4&data_type=3&range=" + it + "&video_type=10&plname=qq&otype=json";
+                eval(fetch(dataUrl, fetch_params));
+                let vdata = QZOutputJson.PlaylistItem.videoPlayList;
+                vdata.forEach(function(item) {
+                    d.push({
+                        title: item.title,
+                        pic_url: item.pic,
+                        desc: item.episode_number + "\t\t\t播放量：" + item.thirdLine,
+                        url: item.playUrl
+                    })
+                });
+                video_lists = video_lists.concat(vdata)
+            })
+        } else {
+            let json = JSON.parse(html);
+            video_lists = json.c.video_ids;
+            let url = "https://v.qq.com/x/cover/" + sourceId + ".html";
+            if (video_lists.length === 1) {
+                let vid = video_lists[0];
+                let o_url = "https://union.video.qq.com/fcgi-bin/data?otype=json&tid=1804&appid=20001238&appkey=6c03bbe9658448a4&union_platform=1&idlist=" + vid;
+                let o_html = fetch(o_url, fetch_params);
+                eval(o_html);
+                if (QZOutputJson.results && QZOutputJson.results.length > 0) {
+                    let it1 = QZOutputJson.results[0].fields;
+                    url = "https://v.qq.com/x/cover/" + cid + "/" + vid + ".html";
+                    d.push({
+                        title: it1.title,
+                        url: url
+                    })
+                } else {
+                    url = "https://v.qq.com/x/cover/" + cid + "/" + vid + ".html";
+                    d.push({
+                        title: "正片播放",
+                        url: url
+                    })
+                }
+            } else if (video_lists.length > 1) {
+                for (let i = 0; i < video_lists.length; i += 30) {
+                    video_list.push(video_lists.slice(i, i + 30))
+                }
+                video_list.forEach(function(it, idex) {
+                    let o_url = "https://union.video.qq.com/fcgi-bin/data?otype=json&tid=1804&appid=20001238&appkey=6c03bbe9658448a4&union_platform=1&idlist=" + it.join(",");
+                    let o_html = fetch(o_url, fetch_params);
+                    eval(o_html);
+                    QZOutputJson.results.forEach(function(it1) {
+                        it1 = it1.fields;
+                        let url = "https://v.qq.com/x/cover/" + cid + "/" + it1.vid + ".html";
+                        d.push({
+                            title: it1.title,
+                            pic_url: it1.pic160x90.replace("/160", ""),
+                            desc: it1.video_checkup_time,
+                            url: url,
+                            type: it1.category_map && it1.category_map.length > 1 ? it1.category_map[1] : ""
+                        })
+                    })
+                })
+            }
+        }
+
+        let playFrom = [];
+        let playUrl = [];
+
+        let ygKeywords = ["预告", "花絮", "片花", "特辑", "幕后", "采访", "制作", "MV", "主题曲"];
+
+        let yg = d.filter(function(it) {
+            return it.type && ygKeywords.some(keyword => it.type.includes(keyword));
+        });
+        let zp = d.filter(function(it) {
+            return !(it.type && ygKeywords.some(keyword => it.type.includes(keyword)));
+        });
+
+        if (zp.length > 0) {
+            playFrom.push("正片");
+            playUrl.push(zp.map(it => it.title + "$" + it.url).join("#"));
+        }
+
+        if (yg.length > 0) {
+            let 预告 = yg.filter(it => it.type && it.type.includes("预告"));
+            let 花絮片花 = yg.filter(it => it.type && (it.type.includes("花絮") || it.type.includes("片花")));
+            let 特辑 = yg.filter(it => it.type && (it.type.includes("特辑") || it.type.includes("幕后")));
+
+            if (预告.length > 0) {
+                playFrom.push("预告");
+                playUrl.push(预告.map(it => it.title + "$" + it.url).join("#"));
+            }
+            if (花絮片花.length > 0) {
+                playFrom.push("花絮片花");
+                playUrl.push(花絮片花.map(it => it.title + "$" + it.url).join("#"));
+            }
+            if (特辑.length > 0) {
+                playFrom.push("特辑");
+                playUrl.push(特辑.map(it => it.title + "$" + it.url).join("#"));
+            }
+        }
+
+        VOD.vod_play_from = playFrom.join("$$$");
+        VOD.vod_play_url = playUrl.join("$$$");
+    }),
+    搜索: $js.toString(() => {
+        let d = [],
+            keyword = input.split("/")[3];
+        let seenIds = new Set();
+
+        function vodSearch(keyword, page = 0) {
+            return request('https://pbaccess.video.qq.com/trpc.videosearch.mobile_search.MultiTerminalSearch/MbSearch?vplatform=2', {
+                body: JSON.stringify({
+                    version: "25042201",
+                    clientType: 1,
+                    filterValue: "",
+                    uuid: "B1E50847-D25F-4C4B-BBA0-36F0093487F6",
+                    retry: 0,
+                    query: keyword,
+                    pagenum: page,
+                    isPrefetch: true,
+                    pagesize: 30,
+                    queryFrom: 0,
+                    searchDatakey: "",
+                    transInfo: "",
+                    isneedQc: true,
+                    preQid: "",
+                    adClientInfo: "",
+                    extraInfo: {
+                        isNewMarkLabel: "1",
+                        multi_terminal_pc: "1",
+                        themeType: "1",
+                        sugRelatedIds: "{}",
+                        appVersion: ""
+                    }
+                }),
+                headers: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.139 Safari/537.36',
+                    'Content-Type': 'application/json',
+                    'Origin': 'https://v.qq.com',
+                    'Referer': 'https://v.qq.com/'
+                },
+                method: 'POST'
+            });
+        }
+
+        const nonMainContentKeywords = [
+            '：', '#', '特辑', '"', '剪辑', '片花', '独家', '专访', '纯享',
+            '制作', '幕后', '宣传', 'MV', '主题曲', '插曲', '彩蛋',
+            '精彩', '集锦', '盘点', '回顾', '解说', '评测', '反应', 'reaction'
+        ];
+
+        function isMainContent(title) {
+            if (!title) return false;
+            if (title.includes('<em>') || title.includes('</em>')) return false;
+            return !nonMainContentKeywords.some(keyword => title.includes(keyword));
+        }
+
+        function isQQPlatform(playSites) {
+            if (!playSites || !Array.isArray(playSites)) return true;
+            return playSites.some(site => site.enName && site.enName.toLowerCase() === 'qq');
+        }
+
+        try {
+            let html = vodSearch(keyword, 0);
+            let json = JSON.parse(html);
+
+            function processItemList(itemList) {
+                if (!itemList) return;
+
+                itemList.forEach(it => {
+                    if (it.doc && it.doc.id && it.videoInfo &&
+                        isMainContent(it.videoInfo.title) &&
+                        isQQPlatform(it.videoInfo.playSites) &&
+                        Object.keys(it.videoInfo.episodeSites || {}).length > 0) {
+
+                        const itemId = it.doc.id;
+                        if (!seenIds.has(itemId)) {
+                            seenIds.add(itemId);
+                            
+                            let imgUrl = it.videoInfo.imgUrl || "";
+                          
+                            if (imgUrl && imgUrl.startsWith('//')) {
+                                imgUrl = 'https:' + imgUrl;
+                            }
+                            
+                            d.push({
+                                title: it.videoInfo.title,
+                                img: imgUrl,
+                                url: itemId,
+                                desc: it.videoInfo.secondLine || ""
+                            });
+                        }
+                    }
+                });
+            }
+
+            if (json.data && json.data.normalList) {
+                processItemList(json.data.normalList.itemList);
+            }
+
+            if (json.data && json.data.areaBoxList) {
+                json.data.areaBoxList.forEach(box => {
+                    processItemList(box.itemList);
+                });
+            }
+
+        } catch (e) {
+            log("搜索出错: " + e.message);
+        }
+
+        setResult(d);
+    })
+};

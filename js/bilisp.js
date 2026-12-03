@@ -1,1 +1,89 @@
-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
+var rule = {
+    title:'哔哩影视[官]',
+    host:'https://api.bilibili.com',
+    url:'/fyclass-fypage&vmid=$vmid',
+    detailUrl:'/pgc/view/web/season?season_id=fyid',
+    filter_url:'fl={{fl}}',
+    vmid获取教程:'登录后访问https://api.bilibili.com/x/web-interface/nav,搜索mid就是,cookie需要 bili_jct,DedeUserID,SESSDATA参数',
+    searchUrl:'/x/web-interface/nav?keyword=**&page=fypage',
+    searchable:1,
+    filterable:1,
+    quickSearch:0,
+    headers:{
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0',
+'Referer': 'https://www.bilibili.com',
+'Cookie': ''
+    },
+    tab_order:['bilibili'],
+    timeout:5000,
+    class_name:'番剧&国创&电影&电视剧&纪录片&综艺&全部&追番&追剧&时间表',
+    class_url:'1&4&2&5&3&7&全部&追番&追剧&时间表',
+    filter:{"全部":[{"key":"tid","name":"分类","value":[{"n":"番剧","v":"1"},{"n":"国创","v":"4"},{"n":"电影","v":"2"},{"n":"电视剧","v":"5"},{"n":"记录片","v":"3"},{"n":"综艺","v":"7"}]},{"key":"order","name":"排序","value":[{"n":"播放数量","v":"2"},{"n":"更新时间","v":"0"},{"n":"最高评分","v":"4"},{"n":"弹幕数量","v":"1"},{"n":"追看人数","v":"3"},{"n":"开播时间","v":"5"},{"n":"上映时间","v":"6"}]},{"key":"season_status","name":"付费","value":[{"n":"全部","v":"-1"},{"n":"免费","v":"1"},{"n":"付费","v":"2%2C6"},{"n":"大会员","v":"4%2C6"}]}],"时间表":[{"key":"tid","name":"分类","value":[{"n":"番剧","v":"1"},{"n":"国创","v":"4"}]}]},
+    play_parse:true,
+    pagecount:{"1":1,"2":1,"3":1,"4":1,"5":1,"7":1,"时间表":1},
+    lazy: $js.toString(() => {
+        try {
+            let api = "" + input.split("?")[0];
+            let response = fetch(api, {
+                method: 'get',
+                headers: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0',
+'Referer': 'https://www.bilibili.com',
+'Cookie': ' '
+                }
+            });
+            let bata = JSON.parse(response);
+            let headerx = {
+               'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0',
+'Referer': 'https://www.bilibili.com',
+'Cookie': ' '
+            };
+            if (bata.url.includes("qiyi")) {
+                input = {
+                    parse: 0,
+                    url: bata.url,
+                    jx: 0,
+                    header: headerx,
+                    danmaku: "http://127.0.0.1:9978/proxy?do=danmu&site=js&url=" + input.split("?")[0]
+                };
+            } else {
+                input = {
+                    parse: 0,
+                    url: input.split("?")[0],
+                    jx: 1,
+                    header: headerx,
+                    danmaku: "http://127.0.0.1:9978/proxy?do=danmu&site=js&url=" + input.split("?")[0]
+                };
+            }
+        } catch {
+            let headerx = {
+               'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0',
+'Referer': 'https://www.bilibili.com',
+'Cookie': ''
+            };
+            input = {
+                parse: 0,
+                url: input.split("?")[0],
+                jx: 1,
+                header: headerx,
+                danmaku: "http://127.0.0.1:9978/proxy?do=danmu&site=js&url=" + input.split("?")[0]
+            };
+        }
+    }),
+    limit:5,
+    推荐:'js:let d=[];function get_result(url){let videos=[];let html=request(url);let jo=JSON.parse(html);if(jo["code"]===0){let vodList=jo.result?jo.result.list:jo.data.list;vodList.forEach(function(vod){let aid=(vod["season_id"]+"").trim();let title=vod["title"].trim();let img=vod["cover"].trim();let remark=vod.new_ep?vod["new_ep"]["index_show"]:vod["index_show"];if(!title.includes("预告")){videos.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})}})}return videos}function get_rank(tid,pg){return get_result("https://api.bilibili.com/pgc/web/rank/list?season_type="+tid+"&pagesize=20&page="+pg+"&day=3")}function get_rank2(tid,pg){return get_result("https://api.bilibili.com/pgc/season/rank/web/list?season_type="+tid+"&pagesize=20&page="+pg+"&day=3")}function home_video(){let videos=get_rank(1).slice(0,5);[4,2,5,3,7].forEach(function(i){videos=videos.concat(get_rank2(i).slice(0,5))});return videos}VODS=home_video();',
+    一级:'js:let d=[];let vmid=input.split("vmid=")[1].split("&")[0];function get_result(url){let videos=[];let html=request(url);let jo=JSON.parse(html);if(jo["code"]===0){let vodList=jo.result?jo.result.list:jo.data.list;vodList.forEach(function(vod){let aid=(vod["season_id"]+"").trim();let title=vod["title"].trim();let img=vod["cover"].trim();let remark=vod.new_ep?vod["new_ep"]["index_show"]:vod["index_show"];if(!title.includes("预告") && !remark.includes("预告")){videos.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})}})}return videos}function get_rank(tid,pg){return get_result("https://api.bilibili.com/pgc/web/rank/list?season_type="+tid+"&pagesize=20&page="+pg+"&day=3")}function get_rank2(tid,pg){return get_result("https://api.bilibili.com/pgc/season/rank/web/list?season_type="+tid+"&pagesize=20&page="+pg+"&day=3")}function get_zhui(pg,mode){let url="https://api.bilibili.com/x/space/bangumi/follow/list?type="+mode+"&follow_status=0&pn="+pg+"&ps=10&vmid="+vmid;return get_result(url)}function get_all(tid,pg,order,season_status){let url="https://api.bilibili.com/pgc/season/index/result?order="+order+"&pagesize=20&type=1&season_type="+tid+"&page="+pg+"&season_status="+season_status;return get_result(url)}function get_timeline(tid,pg){let videos=[];let url="https://api.bilibili.com/pgc/web/timeline/v2?season_type="+tid+"&day_before=2&day_after=4";let html=request(url);let jo=JSON.parse(html);if(jo["code"]===0){let videos1=[];let vodList=jo.result.latest;vodList.forEach(function(vod){let aid=(vod["season_id"]+"").trim();let title=vod["title"].trim();let img=vod["cover"].trim();let remark=vod["pub_index"]+"　"+vod["follows"].replace("系列","");if(!title.includes("预告") && !remark.includes("预告")){videos1.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})}});let videos2=[];for(let i=0;i<7;i++){let vodList=jo["result"]["timeline"][i]["episodes"];vodList.forEach(function(vod){if(vod["published"]+""==="0" && !vod["title"].includes("预告")){let aid=(vod["season_id"]+"").trim();let title=vod["title"].trim();let img=vod["cover"].trim();let date=vod["pub_ts"];let remark=date+"   "+vod["pub_index"];videos2.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark})}})}videos=videos2.concat(videos1)}return videos}function cate_filter(d,cookie){if(MY_CATE==="1"){return get_rank(MY_CATE,MY_PAGE)}else if(["2","3","4","5","7"].includes(MY_CATE)){return get_rank2(MY_CATE,MY_PAGE)}else if(MY_CATE==="全部"){let tid=MY_FL.tid||"1";let order=MY_FL.order||"2";let season_status=MY_FL.season_status||"-1";return get_all(tid,MY_PAGE,order,season_status)}else if(MY_CATE==="追番"){return get_zhui(MY_PAGE,1)}else if(MY_CATE==="追剧"){return get_zhui(MY_PAGE,2)}else if(MY_CATE==="时间表"){let tid=MY_FL.tid||"1";return get_timeline(tid,MY_PAGE)}else{return[]}}VODS=cate_filter();',
+    二级:{
+        is_json:true,
+        title:".result.title;.result.share_sub_title",
+        img:".result.cover",
+        desc:".result.new_ep.desc;.result.publish.pub_time;.result.subtitle",
+        content:".result.evaluate",
+        tabs:"js:pdfa=jsp.pdfa;TABS=['B站']",
+        lists:".result.episodes",
+        list_text:'title',
+        list_url:'cid',
+    },
+    二级:'js:function zh(num){let p="";if(Number(num)>1e8){p=(num/1e8).toFixed(2)+"亿"}else if(Number(num)>1e4){p=(num/1e4).toFixed(2)+"万"}else{p=num}return p}let html=request(input);let jo=JSON.parse(html).result;let id=jo["season_id"];let title=jo["title"];let pic=jo["cover"];let areas=jo["areas"][0]["name"];let typeName=jo["share_sub_title"];let date=jo["publish"]["pub_time"].substr(0,4);let dec=jo["evaluate"];let remark=jo["new_ep"]["desc"];let stat=jo["stat"];let status="弹幕: "+zh(stat["danmakus"])+"　点赞: "+zh(stat["likes"])+"　投币: "+zh(stat["coins"])+"　追番追剧: "+zh(stat["favorites"]);let score=jo.hasOwnProperty("rating")?"评分: "+jo["rating"]["score"]+"　"+jo["subtitle"]:"暂无评分"+"　"+jo["subtitle"];let vod={vod_id:id,vod_name:title,vod_pic:pic,type_name:typeName,vod_year:date,vod_area:areas,vod_remarks:remark,vod_actor:status,vod_director:score,vod_content:dec};let ja=jo["episodes"].filter(ep=>!ep.title.includes("预告") && !(ep.badge && ep.badge.includes("预告")));let playurls1=[];let playurls2=[];ja.forEach(function(tmpJo){let eid=tmpJo["id"];let cid=tmpJo["cid"];let link=tmpJo["link"];let part=tmpJo["title"].replace("#","-")+" "+tmpJo["long_title"]+"["+tmpJo["badge"]+"]";playurls1.push(part+"$"+eid+"_"+cid);playurls2.push(part+"$"+link)});let playUrl=playurls1.length>0?playurls1.join("#")+"$$$"+playurls2.join("#"):"";vod["vod_play_from"]="$$$bilibili";vod["vod_play_url"]=playUrl;VOD=vod;',
+    搜索:'js:let navHtml=request("https://api.bilibili.com/x/web-interface/nav");let navJo=JSON.parse(navHtml);let img_url=navJo.data.wbi_img.img_url;let sub_url=navJo.data.wbi_img.sub_url;let img_key=img_url.substring(img_url.lastIndexOf("/")+1,img_url.lastIndexOf("."));let sub_key=sub_url.substring(sub_url.lastIndexOf("/")+1,sub_url.lastIndexOf("."));let orig=img_key+sub_key;let tab=[46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13,37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,21,56,59,6,63,57,62,11,36,20,34,44,52];let mixinKey="";for(let i=0;i<32;i++){mixinKey+=orig.charAt(tab[i]);}let wts=Math.round(Date.now()/1000);let params={keyword:KEY,page:MY_PAGE,page_size:20,platform:"pc",wts:wts};let keys=Object.keys(params).sort();let queryArr=[];for(let i=0;i<keys.length;i++){let v=params[keys[i]].toString().replace(/[!\'()*]/g,"");queryArr.push(encodeURIComponent(keys[i])+"="+encodeURIComponent(v));}let queryStr=queryArr.join("&");let w_rid=md5(queryStr+mixinKey);let url="https://api.bilibili.com/x/web-interface/wbi/search/all/v2?"+queryStr+"&w_rid="+w_rid;let html=request(url);let jo=JSON.parse(html);let videos=[];function cleanHtml(text){if(!text)return"";return text.replace(/<[^>]+>/g,"").replace(/&quot;/g,"\\"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");}if(jo.code===0&&jo.data&&jo.data.result){let results=jo.data.result;for(let i=0;i<results.length;i++){let category=results[i];if(category.result_type==="media_bangumi"||category.result_type==="media_ft"){let mediaList=category.data;for(let j=0;j<mediaList.length;j++){let vod=mediaList[j];let aid=(vod.season_id+"").trim();let title=cleanHtml(vod.title).trim();let img=(vod.cover||"").trim();let remark=cleanHtml(vod.index_show||"").trim();if(!title.includes("预告")&&!remark.includes("预告")){videos.push({vod_id:aid,vod_name:title,vod_pic:img,vod_remarks:remark});}}}}}VODS=videos;'
+};

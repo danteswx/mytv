@@ -23,7 +23,7 @@
              "key": "yingtan_py",
              "name": "影探视频",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/yingtan.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/yingtan.py"
         },
         {
             "key": "网盘聚合",
@@ -35,30 +35,17 @@
             "filterable": 1,
             "changeable": 1,
              "ext": {
-                "mode": ""
+                "mode": "",
+                "uc_cookie": "",
+                "quark_cookie": "",
+                "fast": "1"
              }
         },
         {
              "key": "移动云盘",
              "name": "移动免扫",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/ydyp.py"
-        },
-        {
-            "key": "muou4k_py",
-            "name": "木偶网盘",
-            "type": 3,
-            "api": "https://gitee.com/zdrnko/aa/raw/master/py/muou.py",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1,
-            "timeout": 60,
-            "ext": {
-                "muou_site": "https://www.muoua.top,https://333.333291.xyz,https://666.666291.xyz",
-                "quarkck": "/sdcard/TVBox/quark_cookie.txt",
-                "ucck": "/sdcard/TVBox/uc_cookie.txt",
-                "nocache": "1"
-            }
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/ydyp.py"
         },
         {
              "key": "sx4k_cms",
@@ -70,52 +57,34 @@
              "key": "miaokan_py",
              "name": "秒看视频",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/miaokan.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/miaokan.py"
         },
         {
-             "key": "gulu_py",
-             "name": "咕噜视频",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/gulu.py"
-        },
-        {
-             "key": "juzi_py",
-             "name": "橘汁视频",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/juzi.py"
-        },
-        {
-             "key": "hetun_py",
-             "name": "河豚视频",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/hetun.py"
-        },
-        {
-            "key": "mino_py",
-            "name": "米诺视频",
+            "key": "juzi_py",
+            "name": "橘汁视频",
             "type": 3,
-            "api": "https://gitee.com/zdrnko/aa/raw/master/py/mino.py"
+            "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/juzi.py"
+        },
+        {
+            "key": "gulu_py",
+            "name": "咕噜视频",
+            "type": 3,
+            "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/gulu.py"
+        },
+        {
+            "key": "hetun_py",
+            "name": "河豚视频",
+            "type": 3,
+            "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/hetun.py"
         },
         {
              "key": "kanke_py",
              "name": "看客视频",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/kanke.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/kanke.py"
         },
         {
-             "key": "guazi_py",
-             "name": "瓜子视频",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/guazi.py"
-        },
-        {
-             "key": "yunzhenxiang_py",
-             "name": "云帧享视频",
-             "type": 3,
-             "api": "https://fastlink.cokey.xyz/f/ALk8fm/yunzhenxiang.py"
-        },
-        {
-             "key": "ddcj_cms",
+             "key": "kxgcj_cms",
              "name": "开心果解析",
              "type": 4,
              "api": "http://116.62.133.86:56688/%E9%87%87%E9%9B%86/cai.php?filter=true",
@@ -128,112 +97,77 @@
              "name": "白嫖鸭聚合",
              "playerType": "2",
              "type": 3,
-             "jar": "https://gitee.com/zdrnko/aa/raw/master/jar/fmjs.zip",
-             "api": "https://gitee.com/zdrnko/aa/raw/master/js/drpy2.min.js",
-             "ext": "https://gitee.com/zdrnko/aa/raw/master/js/baipiao.js"
+             "jar": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/jar/fmjs.zip",
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/drpy2.min.js",
+             "ext": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/baipiao.js"
         },
         {
              "key": "hanju_py",
              "name": "韩小圈韩剧",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/hanju.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/hanju.py"
         },
         {
              "key": "mddcloud_py",
              "name": "埋堆堆粤剧",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/mddcloud.py"
-        },
-        {
-             "key": "qiyiguo_cms",
-             "name": "奇异果视频",
-             "type": 0,
-             "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml/",
-             "searchable": 1,
-             "changeable": 1,
-             "playurl": "json:https://www.iqiyizyjx.com/?url="
-        },
-        {
-             "key": "wllive_py",
-             "name": "网络Live",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/wllive.py"
-        },
-        {
-             "key": "bililive_py",
-             "name": "哔哩Live",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/bililive.py"
-        },
-        {
-             "key": "dylive_py",
-             "name": "抖音Live",
-             "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/dylive.py"
-        },
-        {
-             "key": "kglive",
-             "name": "酷狗Live",
-             "type": 4,
-             "api": "http://nm.4688888.xyz/vod/kg/kglive.php/provide/vod/",
-             "searchable": 1,
-             "changeable": 1
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/mddcloud.py"
         },
         {
              "key": "ghgdm_py",
              "name": "共和国动漫",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/ghgdm.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/ghgdm.py"
         },
         {
              "key": "lmmdm_py",
              "name": "路漫漫动漫",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/lmmdm.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/lmmdm.py"
         },
         {
              "key": "某音短剧",
              "name": "某音短剧",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/dydj.py"
+             "api": "https://fastlink.cokey.xyz/f/p04VCj/dydj.py"
         },
         {
              "key": "hgdj_py",
              "name": "红果短剧",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/hgdj.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/hgdj.py"
         },
         {
              "key": "kwmusic_py",
              "name": "酷我音乐",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/kwmusic.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/kwmusic.py"
         },
         {
              "key":"qtfm_js",
              "name":"蜻蜓广播",
              "type":3,
-             "jar": "https://gitee.com/zdrnko/aa/raw/master/jar/fmjs.zip",
-             "api":"https://gitee.com/zdrnko/aa/raw/master/js/drpy2.min.js",
-              "ext":"https://gitee.com/zdrnko/aa/raw/master/js/qtfm.js"
+             "jar": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/jar/fmjs.zip",
+             "api":"https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/drpy2.min.js",
+              "ext":"https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/qtfm.js"
         },
         {
              "key": "tangdou_py",
              "name": "糖豆舞蹈",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/tangdou.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/tangdou.py"
         },
         {
-             "key": "tingyou_py",
-             "name": "听友听书",
+             "key": "xmly_js",
+             "name": "喜马拉雅",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/tingyou.py"
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/xmly.js"
         },
         {
              "key": "体育聚合",
              "name": "聚合球赛",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/js/体育聚合.js",
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/体育聚合.js",
              "style": {
              "type": "rect"
              },
@@ -243,10 +177,36 @@
              "key": "蜘蛛体育",
              "name": "蜘蛛球赛",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/js/蜘蛛体育.js",
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/js/蜘蛛体育.js",
              "style": {
              "type": "rect"
              },
+             "changeable": 1
+        },
+        {
+             "key": "wllive_py",
+             "name": "网络Live",
+             "type": 3,
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/wllive.py"
+        },
+        {
+             "key": "bililive_py",
+             "name": "哔哩Live",
+             "type": 3,
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/bililive.py"
+        },
+        {
+             "key": "dylive_py",
+             "name": "抖音Live",
+             "type": 3,
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/dylive.py"
+        },
+        {
+             "key": "kglive",
+             "name": "酷狗Live",
+             "type": 4,
+             "api": "http://nm.4688888.xyz/vod/kg/kglive.php/provide/vod/",
+             "searchable": 1,
              "changeable": 1
         },
         {
@@ -261,7 +221,7 @@
              "key": "hddj_py",
              "name": "黄豆🔞禁",
              "type": 3,
-             "api": "https://gitee.com/zdrnko/aa/raw/master/py/hddj.py",
+             "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/hddj.py",
              "searchable": 1,
              "changeable": 1
         }
@@ -281,7 +241,7 @@
              "ua": "okhttp/3.15"
         },
         {
-            "name": "蝴蝶源",
+            "name": " 蝴蝶源",
             "type": 0,
             "url": "https://lytvs.top/py/alive.m3u",
             "ua": "okhttp/5.3.2"
@@ -305,11 +265,6 @@
             "url": "http://jiexi.fc8001.top/leZNmbHdSceTrNsR.php?url="
         },
         {
-            "name": "富盈",
-            "type": 1,
-            "url": "https://jx4k.fuyingapi.top/api/?key=f9ecd007748997c6a81a83c425e9448a&url="
-        },
-        {
              "name": "牛马",
              "type": 1,
              "url": "https://nm.4688888.xyz/niuma.php?key=dfl&url="
@@ -323,6 +278,11 @@
              "name": "夏夜",
              "type": 1,
              "url": "https://183933.xyz/xiaye.php?url="
+        },
+        {
+            "name": "白嫖鸭",
+            "type": 1,
+            "url": "https://jx4k.fuyingapi.top/api/?key=f9ecd007748997c6a81a83c425e9448a&url="
         }
   ]
 }

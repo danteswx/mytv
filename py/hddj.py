@@ -211,7 +211,7 @@ class Spider(SpiderBase):
     def _fix_cover(self, u):
         raw = str(u or "").strip()
         if not raw:
-            return "https://dummyimage.com/600x800/1e293b/ffffff.png&text=NO_COVER"
+            return "./qyg4.png"
         if raw.startswith("http://") or raw.startswith("https://"):
             return raw
         if raw.startswith("//"):
