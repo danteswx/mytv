@@ -138,6 +138,20 @@
              "api": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/py/hgdj.py"
         },
         {
+             "key": "hongguo_sdk_jar",
+             "name": "红果备用",
+             "type": 3,
+             "api": "csp_HongGuo",
+             "jar": "https://gh-proxy.org/raw.githubusercontent.com/ssm123-coder/a/main/jar/hongguo-sdk.jar",
+             "searchable": 1,
+             "quickSearch": 1,
+             "filterable": 1,
+             "ext": {
+                 "signing": "auto",
+                 "cache_mb": 512
+             }
+        },
+        {
              "key": "kwmusic_py",
              "name": "酷我音乐",
              "type": 3,
