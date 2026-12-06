@@ -19,6 +19,12 @@
       }
     },
     {
+      "key": "yingtan_py",
+      "name": "影探视频",
+      "type": 3,
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/yingtan.py"
+    },
+    {
       "key": "sx4k_cms",
       "name": "星影视频",
       "type": 4,
@@ -243,7 +249,7 @@
     },
     {
       "name": "大众源",
-      "url": "http://124.71.187.6:2032/extend/adm/live/api/output.php?app=1&format=m3u&key=6rGEETEW1rezTfvx",
+      "url": "http://124.71.187.6:2032/extend/adm/live/api/output.php?app=2&format=m3u&key=6rGEETEW1rezTfvx",
       "type": 0
     },
     {
@@ -256,6 +262,11 @@
       "name": "可放台",
       "type": 0,
       "url": "https://gh-proxy.org/raw.githubusercontent.com/807080747/zv/main/Liv放.m3u"
+    },
+    {
+      "name": "华视界",
+      "type": 0,
+      "url": "http://gc.gt.tc/o/i/hsj.txt"
     }
   ],
   "parses": [
