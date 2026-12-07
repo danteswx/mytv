@@ -19,20 +19,14 @@
       }
     },
     {
-      "key": "yingtan_py",
-      "name": "小影视频",
+      "key": "xdsjh_py",
+      "name": "小官聚合",
       "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/yingtan.py"
-    },
-    {
-      "key": "sx4k_cms",
-      "name": "小星视频",
-      "type": 4,
-      "api": "http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod/?ac=list"
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/xdsjh.py"
     },
     {
       "key": "网盘聚合",
-      "name": "小盘搜索",
+      "name": "小盘聚合",
       "type": 3,
       "api": "https://fastlink.cokey.xyz/f/xxAacp/wpwx.py",
       "searchable": 1,
@@ -47,7 +41,7 @@
       }
     },
     {
-      "key": "移动云盘",
+      "key": "ydyp_py",
       "name": "小翼免登",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/ydyp.py"
@@ -101,34 +95,16 @@
       "api": "https://gh-proxy.org/github.com/ssm123-coder/a/raw/main/py/wowpwx.py"
     },
     {
+      "key": "sx4k_cms",
+      "name": "小星视频",
+      "type": 4,
+      "api": "http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod/?ac=list"
+    },
+    {
       "key": "miaokan_py",
       "name": "小看视频",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/miaokan.py"
-    },
-    {
-      "key": "juzi_py",
-      "name": "小橘视频",
-      "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/juzi.py"
-    },
-    {
-      "key": "kxgcj_cms",
-      "name": "小果解析",
-      "type": 4,
-      "api": "http://116.62.133.86:56688/%E9%87%87%E9%9B%86/cai.php?filter=true",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "baipiao_js",
-      "name": "小鸭聚合",
-      "playerType": "2",
-      "type": 3,
-      "jar": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/jar/fmjs.zip",
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/drpy2.min.js",
-      "ext": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/baipiao.js"
     },
     {
       "key": "hanju_py",
@@ -331,6 +307,26 @@
           "yk",
           "mgtv",
           "芒果"
+        ]
+      }
+    },
+    {
+      "name": "白鸭",
+      "type": 1,
+      "url": "https://niubi.69mini.com/api?key=a8aedfa1837e55e413d615246ee1af91&url=",
+      "ext": {
+        "flag": [
+          "qq",
+          "腾讯",
+          "qiyi",
+          "爱奇艺",
+          "奇艺",
+          "youku",
+          "优酷",
+          "mgtv",
+          "芒果",
+          "bilibili",
+          "YuMi-vip"
         ]
       }
     },
