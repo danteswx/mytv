@@ -19,10 +19,30 @@
       }
     },
     {
-      "key": "xdsjh_py",
-      "name": "小官聚合",
+      "key": "yingtan_py",
+      "name": "小影视频",
       "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/xdsjh.py"
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/yingtan.py"
+    },
+    {
+      "key": "sx4k_cms",
+      "name": "小星视频",
+      "type": 4,
+      "api": "http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod/?ac=list"
+    },
+    {
+      "key": "miaokan_py",
+      "name": "小看视频",
+      "type": 3,
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/miaokan.py"
+    },
+    {
+      "key": "baipiao_js",
+      "name": "小鸭聚合",
+      "type": 3,
+      "jar": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/jar/fmjs.zip",
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/drpy2.min.js",
+      "ext": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/baipiao.js"
     },
     {
       "key": "网盘聚合",
@@ -93,18 +113,6 @@
       "name": "小玩免登",
       "type": 3,
       "api": "https://gh-proxy.org/github.com/ssm123-coder/a/raw/main/py/wowpwx.py"
-    },
-    {
-      "key": "sx4k_cms",
-      "name": "小星视频",
-      "type": 4,
-      "api": "http://8.134.205.252:39466/pz/sx4k.php/api.php/provide/vod/?ac=list"
-    },
-    {
-      "key": "miaokan_py",
-      "name": "小看视频",
-      "type": 3,
-      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/miaokan.py"
     },
     {
       "key": "hanju_py",
@@ -260,18 +268,13 @@
       "name": "可放台",
       "type": 0,
       "url": "https://gh-proxy.org/raw.githubusercontent.com/807080747/zv/main/Liv放.m3u"
-    },
-    {
-      "name": "华视界",
-      "type": 0,
-      "url": "http://gc.gt.tc/o/i/hsj.txt"
     }
   ],
   "parses": [
     {
-      "name": "咪妮",
+      "name": "白鸭",
       "type": 1,
-      "url": "http://niubi.69mini.com/api?key=5826c5388ce47abc5919ef5474f075d1&url="
+      "url": "https://niubi.69mini.com/api?key=a8aedfa1837e55e413d615246ee1af91&url="
     },
     {
       "name": "牛马",
@@ -307,26 +310,6 @@
           "yk",
           "mgtv",
           "芒果"
-        ]
-      }
-    },
-    {
-      "name": "白鸭",
-      "type": 1,
-      "url": "https://niubi.69mini.com/api?key=a8aedfa1837e55e413d615246ee1af91&url=",
-      "ext": {
-        "flag": [
-          "qq",
-          "腾讯",
-          "qiyi",
-          "爱奇艺",
-          "奇艺",
-          "youku",
-          "优酷",
-          "mgtv",
-          "芒果",
-          "bilibili",
-          "YuMi-vip"
         ]
       }
     },
