@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 作者：最后的夏天
+# 整合版：8 站合一（多多/玩偶/木偶/欧歌/二小/花卷/虎斑/快映），共用同一套夸克解析与本地加速代理。
+# 用法一（聚合模式，默认）：ext 不传 site —— 一个源内含 8 站，分类为「站点·分类」，搜索并发查全部 8 站。
+# 用法二（单站模式）：ext 传 {"site": "虎斑"} 等站点名 —— 行为与原来的单站源完全一致，
+#         同一个 .py 可在配置里注册 8 次、每站一份，站点列表里就是 8 个独立站点。
 
 import http.client as _lsp_http
 import json
@@ -42,6 +46,7 @@ PC_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, l
          "Safari/537.36 Channel/pckk_other_ch")
 GUEST_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+WOGG_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKlt/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
 
 VIDEO_EXT = ('.mp4', '.mkv', '.ts', '.iso', '.rmvb', '.avi', '.mov', '.mpeg', '.mpg',
              '.wmv', '.3gp', '.asf', '.m4v', '.flv', '.vob', '.strm', '.tp', '.f4v',
@@ -51,14 +56,27 @@ PAN_RES = [
     ("夸克", re.compile(r"https?://pan\.quark\.cn/s/[0-9a-zA-Z]+(?:\?pwd=\w+)?")),
 ]
 
-SITE = {'id': '二小',
-        'name': '二小',
-        'type': 'webshare',
-        'site': ['https://www.2xiaopan.top',
-                 'https://2xiaopan.top',
-                 'https://www.erxiaozhan.top',
-                 'https://www.2xiaozhan.top',
-                 'https://wexwp.cc']}
+SITES = [
+    {'id': '多多', 'name': '多多', 'type': 'webshare',
+     'site': ['https://tv.yydsys.top', 'https://tv.yydsys.cc', 'https://tv.214521.xyz']},
+    {'id': '玩偶', 'name': '玩偶', 'type': 'wogg',
+     'site': ['http://edgeong.wogg.333232.xyz', 'https://www.wogg.net', 'https://wogg.xxooo.cf', 'https://woggpan.xxooo.cf']},
+    {'id': '木偶', 'name': '木偶', 'type': 'webshare',
+     'site': ['https://123.666291.xyz', 'https://666.666291.xyz', 'https://www.muou.site', 'https://www.muou.asia']},
+    {'id': '欧歌', 'name': '欧歌', 'type': 'webshare',
+     'site': ['https://woog.nxog.eu.org', 'https://woog.nxog.fun', 'https://woog.430520.xyz']},
+    {'id': '二小', 'name': '二小', 'type': 'webshare',
+     'site': ['https://www.2xiaopan.top', 'https://2xiaopan.top', 'https://www.erxiaozhan.top', 'https://www.2xiaozhan.top', 'https://wexwp.cc']},
+    {'id': '花卷', 'name': '花卷', 'type': 'webshare',
+     'site': ['https://www.hjzhencai.top']},
+    {'id': '虎斑', 'name': '虎斑', 'type': 'webshare',
+     'site': ['http://38.76.197.172:16969']},
+    {'id': '快映', 'name': '快映', 'type': 'webshare',
+     'site': ['http://38.76.197.172:12521']},
+]
+
+# 兼容旧代码引用：默认站点为多多
+SITE = SITES[0]
 
 
 def make_session(ua=MOBILE_UA):
@@ -81,10 +99,11 @@ def _ensure_url(site):
     ok = False
     for u in site["site"]:
         try:
-            site["session"].head(u, timeout=1.5, allow_redirects=True)
-            site["url"] = u
-            ok = True
-            break
+            r = site["session"].head(u, timeout=3, allow_redirects=True)
+            if r.status_code < 400:
+                site["url"] = u
+                ok = True
+                break
         except Exception:
             continue
     site["_url_ok"] = True
@@ -972,6 +991,31 @@ FILTERS_WEBSHARE = {
     "by": [{"n": "最新", "v": "time"}, {"n": "最热", "v": "hits"}, {"n": "高分好评", "v": "score"}],
 }
 
+FILTERS_WOGG = {
+    "cateId": [{"n": "综艺", "v": "zongyi"}, {"n": "动漫", "v": "dongman"},
+               {"n": "纪录片", "v": "jilupian"}],
+    "class": [{"n": "全部", "v": ""}, {"n": "动作", "v": "动作"}, {"n": "喜剧", "v": "喜剧"},
+              {"n": "爱情", "v": "爱情"}, {"n": "科幻", "v": "科幻"}, {"n": "恐怖", "v": "恐怖"},
+              {"n": "剧情", "v": "剧情"}, {"n": "战争", "v": "战争"}, {"n": "警匪", "v": "警匪"},
+              {"n": "犯罪", "v": "犯罪"}, {"n": "动画", "v": "动画"}, {"n": "奇幻", "v": "奇幻"},
+              {"n": "武侠", "v": "武侠"}, {"n": "冒险", "v": "冒险"}, {"n": "枪战", "v": "枪战"},
+              {"n": "悬疑", "v": "悬疑"}, {"n": "惊悚", "v": "惊悚"}, {"n": "经典", "v": "经典"},
+              {"n": "青春", "v": "青春"}, {"n": "文艺", "v": "文艺"}, {"n": "古装", "v": "古装"},
+              {"n": "历史", "v": "历史"}, {"n": "运动", "v": "运动"}, {"n": "纪录片", "v": "纪录片"}],
+    "area": [{"n": "全部", "v": ""}, {"n": "大陆", "v": "大陆"}, {"n": "香港", "v": "香港"},
+             {"n": "台湾", "v": "台湾"}, {"n": "美国", "v": "美国"}, {"n": "法国", "v": "法国"},
+             {"n": "英国", "v": "英国"}, {"n": "日本", "v": "日本"}, {"n": "韩国", "v": "韩国"},
+             {"n": "德国", "v": "德国"}, {"n": "泰国", "v": "泰国"}, {"n": "印度", "v": "印度"},
+             {"n": "意大利", "v": "意大利"}, {"n": "西班牙", "v": "西班牙"},
+             {"n": "加拿大", "v": "加拿大"}, {"n": "其他", "v": "其他"}],
+    "year": [{"n": "全部", "v": ""}] + [{"n": str(y), "v": str(y)} for y in range(2026, 1999, -1)],
+    "by": [{"n": "最新", "v": "time"}, {"n": "最热", "v": "hits"}, {"n": "高分好评", "v": "score"}],
+}
+
+WOGG_CATS = [{"n": "玩偶电影", "v": "1"}, {"n": "玩偶剧集", "v": "2"},
+             {"n": "动漫", "v": "3"}, {"n": "综艺", "v": "4"},
+             {"n": "音乐", "v": "5"}, {"n": "短漫剧", "v": "6"}]
+
 CAT_ALIASES = {
     "1":  ("电影", "影片"),
     "2":  ("剧集", "电视剧", "连续剧"),
@@ -984,6 +1028,8 @@ _CAT_SKIP_PREFIX = ("更多", "全部", "查看", "首页")
 
 
 def maccms_categories(site):
+    if site["type"] == "wogg":
+        return FILTERS_WOGG["cateId"]
     return FILTERS_WEBSHARE["cateId"]
 
 
@@ -1051,6 +1097,8 @@ def maccms_category_url(site, cat_id, pg, extend):
     area = quote(extend.get("area", "") or "")
     year = extend.get("year", "") or ""
     by = extend.get("by", "") or ""
+    if site["type"] == "wogg":
+        return f"{site['url']}/vodshow/{cat_id}-{area}-{by}-{cls}-----{pg}---{year}.html"
     if cls or area or year or by:
         u = f"{site['url']}/index.php/vod/show"
         if area:
@@ -1109,6 +1157,10 @@ def maccms_category_html(site, tid, pg, extend):
 
 
 def maccms_search(site, key, pg):
+    if site["type"] == "wogg":
+        url = f"{site['url']}/vodsearch/-------------.html?wd={quote(key)}&submit="
+        html = http_get(site["session"], url)
+        return maccms_parse_list(site, html)
     url = f"{site['url']}/index.php/vod/search/page/{pg}/wd/{quote(key)}.html"
     html = http_get(site["session"], url)
     if BeautifulSoup is None:
@@ -1215,6 +1267,8 @@ def maccms_category(site, tid, pg, extend):
 class Spider(Spider):
     def __init__(self):
         self.site = None
+        self.sites = {}
+        self._selected = ""
         self.quark = None
         self.proxy = None
         self.accel_on = True
@@ -1227,18 +1281,49 @@ class Spider(Spider):
     def getDependence(self):
         return []
 
-    def init(self, extend=""):
-        try:
-            ext = json.loads(extend) if isinstance(extend, str) and extend else (extend or {})
-        except Exception:
-            ext = {}
-        site = dict(SITE)
-        site["session"] = make_session()
+    @staticmethod
+    def _site_cats(site):
+        if site["type"] == "wogg":
+            return WOGG_CATS
+        return FILTERS_WEBSHARE["cateId"]
+
+    def _filter_rows(self, site):
+        f = FILTERS_WOGG if site["type"] == "wogg" else FILTERS_WEBSHARE
+        return [{"key": "cateId", "name": "分类", "value": self._site_cats(site)},
+                {"key": "by", "name": "排序", "value": f["by"]},
+                {"key": "class", "name": "类型", "value": f["class"]},
+                {"key": "area", "name": "地区", "value": f["area"]},
+                {"key": "year", "name": "年份", "value": f["year"]},
+                {"key": "quark", "name": "夸克", "value": [{"n": "不限", "v": "0"}, {"n": "仅夸克免登", "v": "1"}]}]
+
+    def _make_site(self, sdef, ext):
+        site = dict(sdef)
+        site["session"] = make_session(WOGG_UA if sdef["type"] == "wogg" else MOBILE_UA)
         site["url"] = site["site"][0]
-        ck = ext.get(SITE["id"] + "cookie", "")
-        if SITE["type"] == "bbs" and ck:
+        ck = ext.get(sdef["id"] + "cookie", "") if isinstance(ext, dict) else ""
+        if sdef["type"] == "bbs" and ck:
             site["extra_headers"] = {"Cookie": ck}
-        self.site = site
+        return site
+
+    def init(self, extend=""):
+        ext = {}
+        if isinstance(extend, str) and extend:
+            try:
+                ext = json.loads(extend)
+            except Exception:
+                ext = {"site": extend}
+            if isinstance(ext, str):
+                ext = {"site": ext}
+        elif isinstance(extend, dict):
+            ext = extend
+        if not isinstance(ext, dict):
+            ext = {}
+        self.sites = {}
+        for sdef in SITES:
+            self.sites[sdef["id"]] = self._make_site(sdef, ext)
+        sel = str(ext.get("site") or ext.get("site_id") or "").strip()
+        self._selected = sel if sel in self.sites else ""
+        self.site = self.sites[self._selected] if self._selected else self.sites[SITES[0]["id"]]
         self.quark = QuarkDrive(ext.get("quark_cookie", "") or ext.get("cookie", ""))
         self.proxy = LocalStreamProxy.instance()
         self.accel_on = str(ext.get("accel", "1")).strip().lower() not in ("0", "false", "no", "off")
@@ -1253,20 +1338,31 @@ class Spider(Spider):
         self._proxy_ok_at = 0
 
     def getName(self):
-        return SITE["name"]
+        if getattr(self, "_selected", ""):
+            return self.sites[self._selected]["name"]
+        return "夸克聚合"
 
     def homeContent(self, filter):
-        classes = [{"type_id": c["v"], "type_name": c["n"]} for c in FILTERS_WEBSHARE["cateId"]]
+        classes = []
+        filters = {}
+        if getattr(self, "_selected", ""):
+            site = self.site
+            for c in self._site_cats(site):
+                classes.append({"type_id": c["v"], "type_name": c["n"]})
+                if filter:
+                    filters[c["v"]] = self._filter_rows(site)
+        else:
+            for sdef in SITES:
+                site = self.sites[sdef["id"]]
+                for c in self._site_cats(site):
+                    tid = "%s|%s" % (sdef["id"], c["v"])
+                    name = c["n"] if c["n"].startswith(sdef["name"]) else "%s·%s" % (sdef["name"], c["n"])
+                    classes.append({"type_id": tid, "type_name": name})
+                    if filter:
+                        filters[tid] = self._filter_rows(site)
         res = {"class": classes}
         if filter:
-            f = FILTERS_WEBSHARE
-            rows = [{"key": "cateId", "name": "分类", "value": f["cateId"]},
-                    {"key": "by", "name": "排序", "value": f["by"]},
-                    {"key": "class", "name": "类型", "value": f["class"]},
-                    {"key": "area", "name": "地区", "value": f["area"]},
-                    {"key": "year", "name": "年份", "value": f["year"]},
-                    {"key": "quark", "name": "夸克", "value": [{"n": "不限", "v": "0"}, {"n": "仅夸克免登", "v": "1"}]}]
-            res["filters"] = {c["type_id"]: rows for c in classes}
+            res["filters"] = filters
         return res
 
     def homeVideoContent(self):
@@ -1274,30 +1370,60 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg or 1)
-        _ensure_url(self.site)
+        site = self.site
         ext = dict(extend or {})
-        if str(tid) != str(SITE["id"]) and not ext.get("cateId"):
-            ext["cateId"] = tid
+        tid_s = str(tid)
+        if "|" in tid_s:
+            sid, cat_v = tid_s.split("|", 1)
+            if sid in self.sites:
+                site = self.sites[sid]
+                if not ext.get("cateId"):
+                    ext["cateId"] = cat_v
+        elif tid_s != str(site["id"]) and not ext.get("cateId"):
+            ext["cateId"] = tid_s
+        _ensure_url(site)
         try:
-            vods = maccms_category(self.site, tid, pg, ext)
+            vods = maccms_category(site, tid_s, pg, ext)
         except Exception:
             vods = []
         if vods and str(ext.get("quark")) == "1":
-            vods = self._verify_pan(vods, check_play=not self.fast_filter)
+            vods = self._verify_pan(vods, check_play=not self.fast_filter, site=site)
         for v in vods:
-            v["vod_id"] = SITE["id"] + "@" + str(v["vod_id"])
+            v["vod_id"] = site["id"] + "@" + str(v["vod_id"])
         return {"list": vods, "page": pg, "pagecount": 999, "limit": 90, "total": 999999}
 
     def searchContent(self, key, quick, pg="1"):
         pg = int(pg or 1)
-        _ensure_url(self.site)
-        try:
-            vods = maccms_search(self.site, key, pg)
-        except Exception:
-            vods = []
-        for v in vods:
-            v["vod_id"] = SITE["id"] + "@" + str(v["vod_id"])
-        return {"list": vods}
+        if getattr(self, "_selected", ""):
+            _ensure_url(self.site)
+            try:
+                vods = maccms_search(self.site, key, pg)
+            except Exception:
+                vods = []
+            for v in vods:
+                v["vod_id"] = self.site["id"] + "@" + str(v["vod_id"])
+            return {"list": vods}
+
+        def work(site):
+            try:
+                _ensure_url(site)
+                found = maccms_search(site, key, pg)
+            except Exception:
+                return []
+            out = []
+            for v in found:
+                v = dict(v)
+                v["vod_id"] = site["id"] + "@" + str(v["vod_id"])
+                rem = v.get("vod_remarks") or ""
+                v["vod_remarks"] = "%s·%s" % (site["name"], rem) if rem else site["name"]
+                out.append(v)
+            return out
+
+        merged = []
+        with ThreadPoolExecutor(max_workers=max(1, len(self.sites))) as ex:
+            for part in ex.map(work, list(self.sites.values())):
+                merged.extend(part)
+        return {"list": merged}
 
     def detailContent(self, array):
         if not array:
@@ -1313,10 +1439,11 @@ class Spider(Spider):
                                   "vod_play_from": "直连$$$嗅探$$$解析",
                                   "vod_play_url": "播放$%s$$$播放$%s$$$播放$%s" % (vod_id, vod_id, vod_id)}]}
             return {"list": [self._build_vod(vod_id, vod_id, "", "", pans)]}
-        _, real_id = vod_id.split("@", 1)
-        _ensure_url(self.site)
+        sid, real_id = vod_id.split("@", 1)
+        site = self.sites.get(sid, self.site) if getattr(self, "sites", None) else self.site
+        _ensure_url(site)
         try:
-            pans, raw_html = maccms_detail_pans(self.site, real_id)
+            pans, raw_html = maccms_detail_pans(site, real_id)
             soup = BeautifulSoup(raw_html, "html.parser") if BeautifulSoup else None
             title = (soup.select_one("h1") or soup.select_one("title")).get_text(strip=True) if soup else ""
             pic = ""
@@ -1328,23 +1455,25 @@ class Spider(Spider):
                 info = soup.select_one(".module-info-introduction-content") or soup.select_one(".vod_content")
                 content = info.get_text(strip=True) if info else ""
             if not pans:
-                return {"list": [{"vod_id": vod_id, "vod_name": title or SITE["id"],
+                return {"list": [{"vod_id": vod_id, "vod_name": title or site["id"],
                                   "vod_play_from": "提示",
                                   "vod_play_url": "未找到夸克网盘链接$none"}]}
             return {"list": [self._build_vod(vod_id, title, pic, content, pans)]}
         except Exception:
             return {"list": []}
 
-    def _vod_pan_links(self, real_id):
-        ent = self._link_cache.get(real_id)
+    def _vod_pan_links(self, real_id, site=None):
+        site = site or self.site
+        ckey = (site["id"], real_id)
+        ent = self._link_cache.get(ckey)
         if ent and time.time() - ent[1] < 1800:
             return ent[0]
         try:
-            pans, _ = maccms_detail_pans(self.site, real_id)
+            pans, _ = maccms_detail_pans(site, real_id)
             links = pans.get("夸克") or []
         except Exception:
             links = []
-        self._link_cache[real_id] = (links, time.time())
+        self._link_cache[ckey] = (links, time.time())
         return links
 
     def _quark_playable(self, url):
@@ -1363,9 +1492,9 @@ class Spider(Spider):
         self._play_cache[url] = (ok, time.time(), 6 * 3600 if ok else 600)
         return ok
 
-    def _verify_pan(self, vods, check_play=True):
+    def _verify_pan(self, vods, check_play=True, site=None):
         def work(v):
-            links = self._vod_pan_links(v["vod_id"])
+            links = self._vod_pan_links(v["vod_id"], site=site)
             if not links:
                 return False
             if not check_play:
