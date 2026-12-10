@@ -3,7 +3,7 @@
   "logo": "https://pic.nximg.cn/file/20250530/35182407_094206711109_2.jpg",
   "sites": [
     {
-      "key": "豆瓣导航",
+      "key": "douban",
       "name": "豆瓣导航",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/douban.js",
@@ -21,8 +21,8 @@
       "filterable": 0
     },
     {
-      "key": "配置中心",
-      "name": "网盘配置",
+      "key": "Config",
+      "name": "配置中心",
       "type": 3,
       "api": "csp_Config",
       "searchable": 0,
@@ -244,7 +244,7 @@
       "ext": "https://www.kkpans.com"
     },
     {
-      "key": "指南",
+      "key": "K4Zhinan",
       "name": "指南网盘",
       "type": 3,
       "api": "csp_K4Zhinan",
@@ -267,7 +267,7 @@
       "filterable": 1
     },
     {
-      "key": "埋堆堆",
+      "key": "MddNl",
       "name": "埋堆堆免登",
       "type": 3,
       "api": "csp_MddNl",
@@ -276,7 +276,7 @@
       "changeable": 1
     },
     {
-      "key": "韩小圈",
+      "key": "HanXiaoQuan",
       "name": "韩小圈韩视",
       "type": 3,
       "api": "csp_HanXiaoQuan",
@@ -284,7 +284,7 @@
       "changeable": 1
     },
     {
-      "key": "迅雷吧",
+      "key": "Xunlei8",
       "name": "迅雷吧磁力",
       "type": 3,
       "api": "csp_Xunlei8",
@@ -294,7 +294,7 @@
       "ext": "https://xunlei8.me"
     },
     {
-      "key": "糖豆",
+      "key": "TangDou",
       "name": "糖豆广场舞",
       "type": 3,
       "api": "csp_TangDou",
@@ -413,7 +413,7 @@
       "changeable": 1
     },
     {
-      "key": "抖音直播",
+      "key": "dylive",
       "name": "抖音LIVE",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/dylive.py",
@@ -421,7 +421,7 @@
       "changeable": 1
     },
     {
-      "key": "哔哩直播",
+      "key": "bililive",
       "name": "哔哩LIVE",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/bililive.py",
@@ -429,7 +429,7 @@
       "changeable": 1
     },
     {
-      "key": "斗鱼直播",
+      "key": "douyulive",
       "name": "斗鱼LIVE",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/douyulive.py",
@@ -437,15 +437,15 @@
       "quickSearch": 1
     },
     {
-      "key": "YY直播",
-      "name": "YYLIVE",
+      "key": "yylive",
+      "name": "歪歪LIVE",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/yylive.py",
       "searchable": 1,
       "quickSearch": 1
     },
     {
-      "key": "快手直播",
+      "key": "kslive",
       "name": "快手LIVE",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/kslive.py",
@@ -453,7 +453,7 @@
       "quickSearch": 1
     },
     {
-      "key": "贝乐虎",
+      "key": "BeiLeHu",
       "name": "贝乐虎儿童",
       "type": 3,
       "api": "csp_BeiLeHu",
