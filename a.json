@@ -56,6 +56,12 @@
       "ext": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/js/baipiao.js"
     },
     {
+      "key": "baipiaoya_yt_py",
+      "name": "白嫖鸭｜④线",
+      "type": 3,
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/baipiaoya_yt.py"
+    },
+    {
       "key": "yingtan_py",
       "name": "影探｜视频",
       "type": 3,
@@ -84,6 +90,12 @@
       "name": "网盘｜免登",
       "type": 3,
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/wpkkmd.py"
+    },
+    {
+      "key": "pomo_py",
+      "name": "POMO｜免登",
+      "type": 3,
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/pomo.py"
     },
     {
       "key": "YiDong4K",
@@ -577,6 +589,22 @@
       "name": "可放台",
       "type": 0,
       "url": "https://gh-proxy.org/raw.githubusercontent.com/807080747/zv/main/Liv放.m3u"
+    },
+    {
+      "name": "港台",
+      "url": "http://194.147.100.173/box/tvzb99.php?uid=l1.DLAV-qmzybwUtQg8TJ7V4fWWaHgcIG1l22fougTeQnJAJQ81n5I",
+      "playerType": 3,
+      "playerUserAgent": "qukan",
+      "type": 0,
+      "ua": "okhttp/3.15"
+    },
+    {
+      "name": "港台1",
+      "url": "http://194.147.100.173/box/tvzb991.php?uid=l1.DLAV-qmzybwUtQg8TJ7V4fWWaHgcIG1l22fougTeQnJAJQ81n5I",
+      "playerType": 3,
+      "playerUserAgent": "qukan",
+      "type": 0,
+      "ua": "okhttp/3.15"
     }
   ],
   "parses": [
