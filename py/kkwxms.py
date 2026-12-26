@@ -1,20 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 作者：最后的夏天
-# 整合版：8 站合一（多多/玩偶/木偶/欧歌/二小/花卷/虎斑/快映），共用同一套夸克解析与本地加速代理。
-# 用法一（聚合模式，默认）：ext 不传 site —— 一个源内含 8 站，分类为「站点·分类」，搜索并发查全部 8 站。
-# 用法二（单站模式）：ext 传 {"site": "虎斑"} 等站点名 —— 行为与原来的单站源完全一致，
-#         同一个 .py 可在配置里注册 8 次、每站一份，站点列表里就是 8 个独立站点。
 
 import http.client as _lsp_http
 import json
 import os
 import re
+import socket
 import ssl as _lsp_ssl
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait as _fwait
 from urllib.parse import quote, urlsplit as _lsp_urlsplit
 
 import requests
@@ -59,24 +55,22 @@ PAN_RES = [
 SITES = [
     {'id': '多多', 'name': '多多', 'type': 'webshare',
      'site': ['https://tv.yydsys.top', 'https://tv.yydsys.cc', 'https://tv.214521.xyz']},
-    {'id': '玩偶', 'name': '玩偶', 'type': 'wogg',
-     'site': ['http://edgeong.wogg.333232.xyz', 'https://www.wogg.net', 'https://wogg.xxooo.cf', 'https://woggpan.xxooo.cf']},
-    {'id': '木偶', 'name': '木偶', 'type': 'webshare',
-     'site': ['https://123.666291.xyz', 'https://666.666291.xyz', 'https://www.muou.site', 'https://www.muou.asia']},
-    {'id': '欧歌', 'name': '欧歌', 'type': 'webshare',
-     'site': ['https://woog.nxog.eu.org', 'https://woog.nxog.fun', 'https://woog.430520.xyz']},
-    {'id': '二小', 'name': '二小', 'type': 'webshare',
-     'site': ['https://www.2xiaopan.top', 'https://2xiaopan.top', 'https://www.erxiaozhan.top', 'https://www.2xiaozhan.top', 'https://wexwp.cc']},
     {'id': '花卷', 'name': '花卷', 'type': 'webshare',
      'site': ['https://www.hjzhencai.top']},
+    {'id': '木偶', 'name': '木偶', 'type': 'webshare',
+     'site': ['https://123.666291.xyz',
+              'https://666.666291.xyz',
+              'https://www.muou.site',
+              'https://www.muou.asia']},
+    {'id': '玩偶', 'name': '玩偶', 'type': 'wogg',
+     'site': ['http://edgeong.wogg.333232.xyz', 'https://www.wogg.net',
+              'https://wogg.xxooo.cf', 'https://woggpan.xxooo.cf']},
     {'id': '虎斑', 'name': '虎斑', 'type': 'webshare',
      'site': ['http://38.76.197.172:16969']},
-    {'id': '快映', 'name': '快映', 'type': 'webshare',
-     'site': ['http://38.76.197.172:12521']},
+    {'id': '欧歌', 'name': '欧歌', 'type': 'webshare',
+     'site': ['https://woog.nxog.eu.org', 'https://woog.nxog.fun', 'https://woog.430520.xyz']},
 ]
-
-# 兼容旧代码引用：默认站点为多多
-SITE = SITES[0]
+SITE_IDS = [s['id'] for s in SITES]
 
 
 def make_session(ua=MOBILE_UA):
@@ -97,13 +91,15 @@ def _ensure_url(site):
     if site.get("_url_ok"):
         return
     ok = False
+    strict = site.get("type") == "wogg"
     for u in site["site"]:
         try:
-            r = site["session"].head(u, timeout=3, allow_redirects=True)
-            if r.status_code < 400:
-                site["url"] = u
-                ok = True
-                break
+            r = site["session"].head(u, timeout=3 if strict else 1.5, allow_redirects=True)
+            if strict and r.status_code >= 400:
+                continue
+            site["url"] = u
+            ok = True
+            break
         except Exception:
             continue
     site["_url_ok"] = True
@@ -163,13 +159,17 @@ class QuarkDrive:
 
     def __init__(self, cookie=""):
         self.cookie = cookie
-        self.session = requests.Session()
+        self.session = make_session(PC_UA if cookie else GUEST_UA)
         self.session.headers.update({
             "User-Agent": PC_UA if cookie else GUEST_UA,
             "Referer": "https://pan.quark.cn/",
             "Accept": "application/json, text/plain, */*",
         })
         self._stoken_cache = {}
+        self._stoken_ts = {}
+        self._err = {}
+        self._list_cache = {}
+        self.preview_budget = 8.0   
 
     @staticmethod
     def _parse_share(share_url, passcode=""):
@@ -220,39 +220,101 @@ class QuarkDrive:
         resp.encoding = "utf-8"
         return resp.text
 
+    H5_API = "https://drive.quark.cn/1/clouddrive"
+    STOKEN_TTL = 1500
+
+    def last_error(self, share_url):
+        pwd_id, _ = self._parse_share(share_url)
+        return self._err.get(pwd_id, "")
+
     def share_token(self, pwd_id, passcode=""):
-        url = f"{self.PC_API}/share/sharepage/token?__t={int(time.time() * 1000)}"
         body = {"pwd_id": pwd_id, "passcode": passcode or ""}
-        try:
-            text = self._post_json(url, body, self._headers())
-            data = json.loads(text)
-        except Exception:
-            return {}, ""
-        if data.get("code") != 0:
-            return data, ""
-        stoken = (data.get("data") or {}).get("stoken", "")
-        if stoken:
-            self._stoken_cache[pwd_id] = stoken
-        return data, stoken
+        last = {}
+        reason = ""
+        for attempt in range(3):
+            permanent = 0
+            for api, extra in ((self.PC_API, ""), (self.H5_API, "&pr=ucpro&fr=h5")):
+                url = f"{api}/share/sharepage/token?__t={int(time.time() * 1000)}{extra}"
+                try:
+                    hdrs = self._headers()
+                    hdrs["Content-Type"] = "application/json; charset=utf-8"
+                    resp = self.session.post(url, json=body, headers=hdrs, timeout=15)
+                    if resp.status_code in (429, 500, 502, 503, 504):
+                        reason = "接口繁忙(HTTP %d)" % resp.status_code
+                        continue
+                    resp.encoding = "utf-8"
+                    data = json.loads(resp.text)
+                except Exception:
+                    reason = "网络请求失败"
+                    continue
+                if data.get("code") == 0:
+                    stoken = (data.get("data") or {}).get("stoken", "")
+                    if stoken:
+                        self._stoken_cache[pwd_id] = stoken
+                        self._stoken_ts[pwd_id] = time.time()
+                        self._err.pop(pwd_id, None)
+                        return data, stoken
+                last = data
+                permanent += 1
+                reason = "%s(code %s)" % (data.get("message") or "分享不可用", data.get("code"))
+            if permanent >= 2:
+                break
+            time.sleep(0.3 * (attempt + 1))
+        self._err[pwd_id] = reason or "获取分享凭证失败"
+        return last, ""
 
     def _get_stoken(self, pwd_id, passcode=""):
-        if pwd_id in self._stoken_cache:
+        ts = self._stoken_ts.get(pwd_id, 0)
+        if pwd_id in self._stoken_cache and time.time() - ts < self.STOKEN_TTL:
             return self._stoken_cache[pwd_id]
         _, stoken = self.share_token(pwd_id, passcode)
         return stoken
 
     def list_videos(self, share_url, passcode="", limit=0):
+        pwd_id, _pc = self._parse_share(share_url, passcode)
+        if not pwd_id:
+            return []
+        now = time.time()
+        ent = self._list_cache.get(pwd_id)
+        if ent:
+            items, ts, complete, ttl = ent
+            if now - ts < ttl and (complete or (limit and len(items) >= limit)):
+                return list(items[:limit] if limit else items)
+        self._err.pop(pwd_id, None)
+        out = self._list_videos_raw(share_url, passcode, limit)
+        complete = (not limit) or len(out) < limit
+        if out:
+            ttl = 600
+        elif self._err.get(pwd_id, "").find("code") >= 0 or "没有可播放" in self._err.get(pwd_id, ""):
+            ttl = 300
+        else:
+            ttl = 45
+        if len(self._list_cache) > 400:
+            for k in list(self._list_cache.keys())[:200]:
+                self._list_cache.pop(k, None)
+        self._list_cache[pwd_id] = (list(out), now, complete, ttl)
+        return out
+
+    def _list_videos_raw(self, share_url, passcode="", limit=0):
         pwd_id, pc = self._parse_share(share_url, passcode)
         if not pwd_id:
             return []
         try:
             stoken = self._get_stoken(pwd_id, pc)
         except Exception:
-            return []
+            stoken = ""
         if not stoken:
             return []
         out = []
         self._walk(pwd_id, stoken, "0", out, depth=0, limit=limit, pdir_token="")
+        if not out and self._err.get(pwd_id, "").startswith("目录读取失败"):
+            self._stoken_cache.pop(pwd_id, None)
+            self._stoken_ts.pop(pwd_id, None)
+            _, stoken = self.share_token(pwd_id, pc)
+            if stoken:
+                self._walk(pwd_id, stoken, "0", out, depth=0, limit=limit, pdir_token="")
+        if not out and not self._err.get(pwd_id):
+            self._err[pwd_id] = "分享内没有可播放的视频文件"
         return out
 
     def _walk(self, pwd_id, stoken, pdir_fid, out, depth, limit=0, pdir_token=""):
@@ -269,14 +331,21 @@ class QuarkDrive:
                 "share_fid_token": pdir_token,
                 "_page": page, "_size": 50,
             }
-            try:
-                r = self.session.get(f"{self.PC_API}/share/sharepage/detail",
-                                     params=params, headers=self._headers(), timeout=15)
-                r.encoding = "utf-8"
-                data = r.json()
-            except Exception:
+            data = None
+            for _try in range(2):
+                try:
+                    r = self.session.get(f"{self.PC_API}/share/sharepage/detail",
+                                         params=params, headers=self._headers(), timeout=15)
+                    r.encoding = "utf-8"
+                    data = r.json()
+                    break
+                except Exception:
+                    time.sleep(0.3)
+            if data is None:
+                self._err[pwd_id] = "目录读取失败: 网络请求失败"
                 break
             if data.get("code") != 0:
+                self._err[pwd_id] = "目录读取失败: %s(code %s)" % (data.get("message") or "未知", data.get("code"))
                 break
             items = (data.get("data") or {}).get("list") or []
             if not items:
@@ -330,9 +399,10 @@ class QuarkDrive:
             "fr": "h5", "pr": "ucpro",
             "pwd_id": pwd_id, "stoken": stoken,
         }
+        budget = max(1.5, float(getattr(self, "preview_budget", 8.0) or 8.0))
         try:
             r = self.session.get(self.RICH_PREVIEW_URL, params=params,
-                                 headers=headers, timeout=15)
+                                 headers=headers, timeout=min(6.0, budget * 0.6))
             if "text/html" in r.headers.get("Content-Type", "").lower():
                 return ""
             d = r.json()
@@ -344,7 +414,12 @@ class QuarkDrive:
 
     def _video_preview(self, pwd_id, stoken, fid, fid_token):
         fallback_m3u8 = ""
+        budget = max(1.5, float(getattr(self, "preview_budget", 8.0) or 8.0))
+        deadline = time.time() + budget
         for base, fr, site in self.VIDEO_ATTEMPTS:
+            left = deadline - time.time()
+            if left < 0.8:
+                break
             headers = {
                 "User-Agent": GUEST_UA,
                 "Accept": "application/json, text/plain, */*",
@@ -360,8 +435,9 @@ class QuarkDrive:
                 "supports": "fmp4,m3u8,dolby_vision",
             }
             try:
+                per_to = max(1.2, min(5.0, deadline - time.time()))
                 r = self.session.get(base + "/share/sharepage/video/preview",
-                                     params=params, headers=headers, timeout=15)
+                                     params=params, headers=headers, timeout=per_to)
                 if "text/html" in r.headers.get("Content-Type", "").lower():
                     continue
                 d = r.json()
@@ -488,12 +564,24 @@ class LocalStreamProxy:
         self._items = {}
         self._seq = 0
         self._lock = threading.Lock()
-        self.thread = 128
-        self.block = 256 << 10
-        self.preload = 4 << 20
-        self.cache_max = 24 << 20
-        self._pool = ThreadPoolExecutor(max_workers=192)
-        self._warm_pool = ThreadPoolExecutor(max_workers=16)
+        self.thread = 12
+        self.min_thread = 2
+        self.max_thread = 32
+        self.block = 1 << 20
+        self.preload = 8 << 20
+        self.cache_max = 64 << 20
+        self.hedge_ms = 1.2
+        self.start_thread = 2
+        self.warm_bytes = 2 << 20
+        self.warm_delay = 2.5
+        self.edge_race = True
+        self.log_on = True
+        self._pool = ThreadPoolExecutor(max_workers=96)
+        self._warm_pool = ThreadPoolExecutor(max_workers=2)
+        self._hosts = {}
+        self._hosts_lock = threading.Lock()
+        self._stat_lock = threading.Lock()
+        self._stat = {"t0": time.time(), "bytes": 0, "last": 0.0, "conn": 0}
 
     def _ensure_server(self):
         if self._srv is not None:
@@ -586,13 +674,122 @@ class LocalStreamProxy:
                 c.close()
             except Exception:
                 pass
-        if scheme == "https":
+        sock = None
+        if self.edge_race:
+            sock = self._connect_fast(host, port, scheme == "https")
+        if sock is not None:
+            c = _lsp_http.HTTPConnection(host, port, timeout=30)
+            c.sock = sock
+        elif scheme == "https":
             c = _lsp_http.HTTPSConnection(host, port, timeout=30, context=self._tls())
         else:
             c = _lsp_http.HTTPConnection(host, port, timeout=30)
         _LSP_TL.c = c
         _LSP_TL.k = key
+        try:
+            with self._stat_lock:
+                self._stat["conn"] += 1
+        except Exception:
+            pass
         return c
+
+    @staticmethod
+    def _probe_ips(host, port):
+        ips, seen = [], set()
+        try:
+            for info in socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM):
+                ip = info[4][0]
+                if ip and ip not in seen:
+                    seen.add(ip)
+                    ips.append(ip)
+        except Exception:
+            return []
+        ips = ips[:8]
+        if not ips:
+            return []
+
+        def one(ip):
+            t0 = time.time()
+            s = None
+            try:
+                s = socket.create_connection((ip, port), timeout=1.2)
+                return (time.time() - t0, ip)
+            except Exception:
+                return (9.0, ip)
+            finally:
+                if s is not None:
+                    try:
+                        s.close()
+                    except Exception:
+                        pass
+
+        out = []
+        try:
+            with ThreadPoolExecutor(max_workers=len(ips)) as ex:
+                out = [r for r in ex.map(one, ips) if r[0] < 9.0]
+        except Exception:
+            out = []
+        out.sort()
+        return [ip for _d, ip in out]
+
+    def _rank_edges(self, host, port):
+        now = time.time()
+        with self._hosts_lock:
+            ent = self._hosts.get(host)
+            if ent and now - ent[0] < 900:
+                return ent[1]
+            ips = self._probe_ips(host, port)
+            self._hosts[host] = (time.time(), ips)
+            return ips
+
+    def _connect_fast(self, host, port, tlsize):
+        try:
+            ips = self._rank_edges(host, port)[:3]
+        except Exception:
+            ips = []
+        for ip in ips:
+            s = None
+            try:
+                s = socket.create_connection((ip, port), timeout=3.0)
+                try:
+                    s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                except Exception:
+                    pass
+                if tlsize:
+                    s = self._tls().wrap_socket(s, server_hostname=host)
+                return s
+            except Exception:
+                if s is not None:
+                    try:
+                        s.close()
+                    except Exception:
+                        pass
+        return None
+
+    def _note_bytes(self, n):
+        try:
+            with self._stat_lock:
+                self._stat["bytes"] += int(n)
+        except Exception:
+            pass
+
+    def _report(self, extra=""):
+        if not self.log_on:
+            return
+        try:
+            now = time.time()
+            with self._stat_lock:
+                dt = now - self._stat["t0"]
+                if dt < 3.0:
+                    return
+                by = self._stat["bytes"]
+                mbps = (by - self._stat["last"]) / dt / 1048576.0
+                self._stat["last"] = by
+                self._stat["t0"] = now
+                conns = self._stat["conn"]
+            print("[夸克满速] %.2f MB/s  累计%.0fMB  %s" % (mbps, by / 1048576.0, extra))
+        except Exception:
+            pass
 
     @staticmethod
     def _drop():
@@ -623,52 +820,120 @@ class LocalStreamProxy:
                 pass
             return False
 
-    def _fetch_block(self, it, start, end):
+    def _fetch_block(self, it, start, end, meta_out=None):
         sh = int(it.get("shift") or 0)
         want = end - start + 1
         if want <= 0:
             return b""
-        for attempt in range(3):
+        for attempt in range(4):
             url = it.get("url") or ""
             if not url:
                 return b""
-            h = dict(it.get("headers") or {})
-            h["Range"] = "bytes=%d-%d" % (start + sh, end + sh)
-            h["Accept-Encoding"] = "identity"
-            h.setdefault("User-Agent", "Mozilla/5.0")
             try:
-                _scheme, _host, _port, path = self._split(url)
-                c = self._conn(url)
-                c.request("GET", path, headers=h)
-                r = c.getresponse()
-                if r.status not in (200, 206):
-                    try:
-                        r.read(8192)
-                    except Exception:
-                        pass
-                    self._drop()
-                    if self._maybe_refresh(it):
+                for _hop in range(4):
+                    h = dict(it.get("headers") or {})
+                    h["Range"] = "bytes=%d-%d" % (start + sh, end + sh)
+                    h["Accept-Encoding"] = "identity"
+                    h.setdefault("User-Agent", "Mozilla/5.0")
+                    _scheme, _host, _port, path = self._split(url)
+                    c = self._conn(url)
+                    c.request("GET", path, headers=h)
+                    r = c.getresponse()
+                    if r.status in (301, 302, 303, 307, 308):
+                        loc = r.getheader("Location") or ""
+                        try:
+                            r.read(4096)
+                        except Exception:
+                            pass
+                        self._drop()
+                        if not loc:
+                            break
+                        if loc.startswith("//"):
+                            loc = _scheme + ":" + loc
+                        elif loc.startswith("/"):
+                            loc = "%s://%s:%d%s" % (_scheme, _host, _port, loc)
+                        elif not loc.startswith("http"):
+                            break
+                        url = loc
                         continue
-                    return b""
-                buf, got = [], 0
-                while got < want:
-                    d = r.read(min(131072, want - got))
-                    if not d:
+                    if r.status not in (200, 206):
+                        try:
+                            r.read(8192)
+                        except Exception:
+                            pass
+                        self._drop()
+                        if r.status in (403, 429):
+                            try:
+                                self.thread = max(int(self.min_thread or 8), int(self.thread * 0.7))
+                            except Exception:
+                                pass
+                            time.sleep(0.25 * (attempt + 1))
+                            continue
+                        if self._maybe_refresh(it):
+                            break
+                        if attempt < 2 and self.edge_race:
+                            with self._hosts_lock:
+                                self._hosts.pop(_host, None)
                         break
-                    buf.append(d)
-                    got += len(d)
-                if got >= want:
-                    return b"".join(buf)[:want]
-                self._drop()
+                    buf, got = [], 0
+                    if meta_out is not None:
+                        try:
+                            m = re.search(r"/(\d+)\s*$", r.getheader("Content-Range") or "")
+                            if m:
+                                meta_out["total"] = int(m.group(1))
+                            ct = r.getheader("Content-Type")
+                            if ct:
+                                meta_out["ctype"] = ct
+                        except Exception:
+                            pass
+                    while got < want:
+                        d = r.read(min(262144, want - got))
+                        if not d:
+                            break
+                        buf.append(d)
+                        got += len(d)
+                    if got >= want:
+                        out = b"".join(buf)[:want]
+                        self._note_bytes(len(out))
+                        return out
+                    self._drop()
+                    break
             except Exception:
                 self._drop()
                 if attempt < 2 and self._maybe_refresh(it):
                     continue
         return b""
 
+    def _probe_meta(self, it):
+
+        lock = it.setdefault("_slock", threading.Lock())
+        with lock:
+            if it.get("_probed"):
+                return it
+            meta = {}
+            head = b""
+            try:
+                head = self._fetch_block(it, 0, 511, meta_out=meta) or b""
+            except Exception:
+                head = b""
+            if head:
+                it["_head"] = head[:512]
+                shift, ctype = self._sniff_head(head, it.get("url") or "")
+                it["shift"] = shift
+                it["ctype"] = meta.get("ctype") or ctype
+                if meta.get("total"):
+                    it["size"] = int(meta["total"])
+                it["_sniffed"] = True
+                it["_probed"] = True
+        return it
+
     def _total_size(self, it):
         if it.get("size"):
             return it["size"]
+        self._probe_meta(it)
+        if it.get("size"):
+            return it["size"]
+
         lock = it.setdefault("_slock", threading.Lock())
         with lock:
             if it.get("size"):
@@ -720,17 +985,7 @@ class LocalStreamProxy:
         return start, end
 
     def _sniff(self, it):
-        lock = it.setdefault("_slock", threading.Lock())
-        with lock:
-            if "_sniffed" in it:
-                return
-            it["_sniffed"] = True
-            head = b""
-            try:
-                head = self._fetch_range(it, 0, 511) or b""
-            except Exception:
-                pass
-            it["shift"], it["ctype"] = self._sniff_head(head, it.get("url") or "")
+        self._probe_meta(it)
 
     @staticmethod
     def _sniff_head(head, url):
@@ -766,11 +1021,16 @@ class LocalStreamProxy:
         return self._fetch_block(it, start, end)
 
     def _chunk(self, off):
-        if off < (16 << 20):
-            return 64 << 10
-        if off < (64 << 20):
-            return 128 << 10
-        return max(65536, int(self.block or (256 << 10)))
+        try:
+            base = int(self.block or (1 << 20))
+        except Exception:
+            base = 1 << 20
+        if base > (512 << 10):
+            if off < (1 << 20):
+                return 256 << 10
+            if off < (6 << 20):
+                return base // 2
+        return max(64 << 10, base)
 
     def _cache_put(self, it, p, d):
         cache = it.get("cache")
@@ -813,17 +1073,21 @@ class LocalStreamProxy:
         return f
 
     def _start_warm(self, it):
-        if it.get("warm") or self.preload <= 0:
+
+        if it.get("warm") or int(self.warm_bytes or 0) <= 0:
             return
         it["warm"] = True
 
         def run():
             try:
+                dly = float(self.warm_delay or 0)
+                if dly > 0:
+                    time.sleep(dly)
                 self._sniff(it)
                 total = self._total_size(it) - int(it.get("shift") or 0)
                 if total <= 0:
                     return
-                top = min(total, self.preload)
+                top = min(total, int(self.warm_bytes or 0))
                 jobs, p = [], 0
                 while p < top:
                     b = min(top - 1, p + self._chunk(p) - 1)
@@ -850,11 +1114,20 @@ class LocalStreamProxy:
             bounds.append((pos, b))
             pos = b + 1
         n = len(bounds)
-        W = max(1, int(self.thread or 128))
-        look = min(n, W * 2)
+        lo = max(2, int(self.min_thread or 16))
+        hi = max(lo, int(self.max_thread or 160))
+        W = max(lo, min(hi, int(self.thread or 12)))
+
+        start_w = max(1, min(W, int(getattr(self, "start_thread", 2) or 2)))
+        win = start_w
         cache = it.setdefault("cache", {})
         pending = {}
         idx = 0
+        good = 0
+        st = {"slow": 0, "hedges": 0}
+        t_last = time.time()
+        t_ramp = t_last
+        b_last = 0
 
         def push(i):
             p, b = bounds[i]
@@ -864,6 +1137,48 @@ class LocalStreamProxy:
                 return
             pending[p] = self._queue_block(it, p, b)
 
+        def take(v, p, b):
+            want = b - p + 1
+            if isinstance(v, bytes):
+                return v if len(v) == want else b""
+            if v is None:
+                v = self._queue_block(it, p, b)
+            if v is None:
+                v = self._pool.submit(self._fetch_block, it, p, b)
+            t0 = time.time()
+            d = b""
+            if self.hedge_ms and self.hedge_ms > 0:
+                try:
+                    d = v.result(timeout=float(self.hedge_ms))
+                except Exception:
+                    d = b""
+            if d and len(d) == want:
+                st["slow"] = 0
+                return d
+            spent = time.time() - t0
+            if (self.hedge_ms and self.hedge_ms > 0 and st["hedges"] < 3
+                    and (st["slow"] >= 2 or spent > float(self.hedge_ms) * 3)):
+                st["hedges"] += 1
+                try:
+                    alt = self._pool.submit(self._fetch_block, it, p, b)
+                    try:
+                        d = alt.result(timeout=10)
+                    except Exception:
+                        d = b""
+                finally:
+                    st["hedges"] -= 1
+                if d and len(d) == want:
+                    return d
+            try:
+                d = v.result(timeout=25)
+            except Exception:
+                d = b""
+            if d and len(d) == want:
+                st["slow"] = st["slow"] + 1
+                return d
+            return b""
+
+        look = min(n, win)
         while idx < look:
             push(idx)
             idx += 1
@@ -877,14 +1192,8 @@ class LocalStreamProxy:
                 if hit is not None and len(hit) == b - p + 1:
                     v = hit
                 else:
-                    v = self._queue_block(it, p, b) or self._pool.submit(self._fetch_block, it, p, b)
-            if isinstance(v, bytes):
-                d = v
-            else:
-                try:
-                    d = v.result(timeout=90)
-                except Exception:
-                    d = b""
+                    v = self._queue_block(it, p, b)
+            d = take(v, p, b)
             if not d:
                 ok = False
                 break
@@ -894,9 +1203,28 @@ class LocalStreamProxy:
             except Exception:
                 ok = False
                 break
+            good += len(d)
             while idx < n and len(pending) < look:
                 push(idx)
                 idx += 1
+            now = time.time()
+
+            if win < W and now - t_ramp >= 0.5:
+                win = min(W, win + max(1, win // 2))
+                t_ramp = now
+                look = min(n, win)
+                while idx < n and len(pending) < look:
+                    push(idx)
+                    idx += 1
+            if now - t_last >= 1.0:
+                spd = (good - b_last) / max(0.2, now - t_last)
+                t_last, b_last = now, good
+                buf = int(it.get("csize") or 0)
+                if buf > int(self.cache_max * 0.85) and win > max(1, start_w):
+                    win = max(1, int(win * 0.8))
+                    look = min(n, win)
+                it["_spd"] = spd
+                self._report("播放%.1fMB/s 并发%d/%d 缓冲%dMB" % (spd / 1048576.0, win, W, buf >> 20))
         return ok
 
     @staticmethod
@@ -922,7 +1250,11 @@ class LocalStreamProxy:
                 self._empty(handler, 404)
                 return
             if mode == "probe":
-                body = self._fetch_range(it, 0, 255)
+
+                self._probe_meta(it)
+                body = (it.get("_head") or b"")[:256]
+                if not body:
+                    body = self._fetch_range(it, 0, 255)
                 handler.send_response(200 if body else 502)
                 handler.send_header("Content-Type", "application/octet-stream")
                 handler.send_header("Content-Length", str(len(body)))
@@ -1203,6 +1535,27 @@ def maccms_detail_pans(site, detail_url):
     return found, html
 
 
+_HOST_RE = re.compile(r"^https?://[^/]+")
+
+
+def detail_pans_failover(site, detail_url):
+    try:
+        return maccms_detail_pans(site, detail_url)
+    except Exception as first:
+        m = _HOST_RE.match(detail_url or "")
+        if m:
+            for u in site["site"]:
+                if u == m.group(0):
+                    continue
+                try:
+                    res = maccms_detail_pans(site, u + detail_url[m.end():])
+                    site["url"] = u
+                    return res
+                except Exception:
+                    continue
+        raise first
+
+
 def maccms_api_list(site, cat_id, pg):
     try:
         url = (f"{site['url']}/index.php/ajax/data?mid=1&tid={quote(str(cat_id))}"
@@ -1266,9 +1619,7 @@ def maccms_category(site, tid, pg, extend):
 
 class Spider(Spider):
     def __init__(self):
-        self.site = None
         self.sites = {}
-        self._selected = ""
         self.quark = None
         self.proxy = None
         self.accel_on = True
@@ -1276,92 +1627,133 @@ class Spider(Spider):
         self._play_cache = {}
         self._slow_cache = {}
         self._link_cache = {}
+        self._alive_cache = {}
+        self._fb_cache = {}
+        self._page_cache = {}
+        self._detail_cache = {}
         self._proxy_ok_at = 0
 
     def getDependence(self):
         return []
 
-    @staticmethod
-    def _site_cats(site):
-        if site["type"] == "wogg":
-            return WOGG_CATS
-        return FILTERS_WEBSHARE["cateId"]
-
-    def _filter_rows(self, site):
-        f = FILTERS_WOGG if site["type"] == "wogg" else FILTERS_WEBSHARE
-        return [{"key": "cateId", "name": "分类", "value": self._site_cats(site)},
-                {"key": "by", "name": "排序", "value": f["by"]},
-                {"key": "class", "name": "类型", "value": f["class"]},
-                {"key": "area", "name": "地区", "value": f["area"]},
-                {"key": "year", "name": "年份", "value": f["year"]},
-                {"key": "quark", "name": "夸克", "value": [{"n": "不限", "v": "0"}, {"n": "仅夸克免登", "v": "1"}]}]
-
-    def _make_site(self, sdef, ext):
-        site = dict(sdef)
-        site["session"] = make_session(WOGG_UA if sdef["type"] == "wogg" else MOBILE_UA)
-        site["url"] = site["site"][0]
-        ck = ext.get(sdef["id"] + "cookie", "") if isinstance(ext, dict) else ""
-        if sdef["type"] == "bbs" and ck:
-            site["extra_headers"] = {"Cookie": ck}
-        return site
-
     def init(self, extend=""):
-        ext = {}
-        if isinstance(extend, str) and extend:
-            try:
-                ext = json.loads(extend)
-            except Exception:
-                ext = {"site": extend}
-            if isinstance(ext, str):
-                ext = {"site": ext}
-        elif isinstance(extend, dict):
-            ext = extend
-        if not isinstance(ext, dict):
+        try:
+            ext = json.loads(extend) if isinstance(extend, str) and extend else (extend or {})
+        except Exception:
             ext = {}
         self.sites = {}
-        for sdef in SITES:
-            self.sites[sdef["id"]] = self._make_site(sdef, ext)
-        sel = str(ext.get("site") or ext.get("site_id") or "").strip()
-        self._selected = sel if sel in self.sites else ""
-        self.site = self.sites[self._selected] if self._selected else self.sites[SITES[0]["id"]]
+        for cfg in SITES:
+            site = dict(cfg)
+            site["session"] = make_session(WOGG_UA if cfg["type"] == "wogg" else MOBILE_UA)
+            site["url"] = cfg["site"][0]
+            self.sites[cfg["id"]] = site
         self.quark = QuarkDrive(ext.get("quark_cookie", "") or ext.get("cookie", ""))
         self.proxy = LocalStreamProxy.instance()
         self.accel_on = str(ext.get("accel", "1")).strip().lower() not in ("0", "false", "no", "off")
+
+        def _f(k, d):
+            v = ext.get(k, None)
+            if v is None or v == "":
+                return float(d)
+            try:
+                return float(v)
+            except Exception:
+                return float(d)
+
         try:
-            self.proxy.thread = max(1, min(128, int(ext.get("accel_thread", "96") or 96)))
+            th = int(_f("accel_thread", 12))
         except Exception:
-            self.proxy.thread = 96
+            th = 12
+        self.proxy.thread = max(2, min(96, th))
+        self.proxy.min_thread = max(2, min(self.proxy.thread, int(_f("accel_min", 2))))
+        self.proxy.max_thread = max(self.proxy.thread, min(256, int(_f("accel_max", 32))))
+        self.proxy.start_thread = max(1, min(self.proxy.thread, int(_f("accel_start", 2))))
+        self.proxy.block = max(64 << 10, int(_f("accel_block", 1) * (1 << 20)))
+        self.proxy.warm_bytes = max(0, int(_f("accel_warm", 2) * (1 << 20)))
+        self.proxy.warm_delay = max(0.0, _f("accel_warm_delay", 2.5))
+        self.proxy.preload = max(1 << 20, int(_f("accel_buffer", 8) * (1 << 20)))
+        self.proxy.cache_max = max(self.proxy.preload + (24 << 20), 64 << 20)
+        self.proxy.hedge_ms = max(0.0, _f("accel_hedge", 1.2))
+        self.proxy.edge_race = str(ext.get("accel_edge", "1")).strip().lower() not in ("0", "false", "no", "off")
+        self.proxy.log_on = str(ext.get("accel_log", "1")).strip().lower() not in ("0", "false", "no", "off")
+        try:
+            self.quark.preview_budget = max(1.5, min(30.0, _f("accel_resolve", 8.0)))
+        except Exception:
+            pass
         self.fast_filter = str(ext.get("fast", "1")) == "1"
         self._play_cache = {}
         self._slow_cache = {}
         self._link_cache = {}
+        self._alive_cache = {}
+        self._fb_cache = {}
+        self._page_cache = {}
+        self._detail_cache = {}
         self._proxy_ok_at = 0
 
     def getName(self):
-        if getattr(self, "_selected", ""):
-            return self.sites[self._selected]["name"]
-        return "夸克聚合"
+        return "免登录夸克·满速版"
+
+    def _ensure_sites(self):
+        if not self.sites:
+            self.init("")
+
+    @staticmethod
+    def _url_alive(site, url, timeout=3):
+        try:
+            r = site["session"].head(url, timeout=timeout, allow_redirects=True)
+            return r.status_code < (400 if site["type"] == "wogg" else 500)
+        except Exception:
+            return False
+
+    def _switch_mirror(self, site):
+        cur = site.get("url")
+        for u in site["site"]:
+            if u != cur and self._url_alive(site, u):
+                site["url"] = u
+                return True
+        return False
+
+    def _call(self, site, fn):
+        try:
+            r = fn()
+        except Exception:
+            r = None
+            if len(site["site"]) > 1 and self._switch_mirror(site):
+                try:
+                    return fn() or []
+                except Exception:
+                    return []
+            return []
+        if r:
+            return r
+        if len(site["site"]) > 1 and not self._url_alive(site, site["url"]) and self._switch_mirror(site):
+            try:
+                return fn() or []
+            except Exception:
+                return []
+        return r or []
+
+    def _site_cats(self, site):
+        return WOGG_CATS if site["type"] == "wogg" else FILTERS_WEBSHARE["cateId"]
 
     def homeContent(self, filter):
-        classes = []
-        filters = {}
-        if getattr(self, "_selected", ""):
-            site = self.site
-            for c in self._site_cats(site):
-                classes.append({"type_id": c["v"], "type_name": c["n"]})
-                if filter:
-                    filters[c["v"]] = self._filter_rows(site)
-        else:
-            for sdef in SITES:
-                site = self.sites[sdef["id"]]
-                for c in self._site_cats(site):
-                    tid = "%s|%s" % (sdef["id"], c["v"])
-                    name = c["n"] if c["n"].startswith(sdef["name"]) else "%s·%s" % (sdef["name"], c["n"])
-                    classes.append({"type_id": tid, "type_name": name})
-                    if filter:
-                        filters[tid] = self._filter_rows(site)
+        self._ensure_sites()
+        classes = [{"type_id": s["id"], "type_name": s["name"]} for s in SITES]
         res = {"class": classes}
         if filter:
+            filters = {}
+            for cfg in SITES:
+                site = self.sites[cfg["id"]]
+                f = FILTERS_WOGG if cfg["type"] == "wogg" else FILTERS_WEBSHARE
+                filters[cfg["id"]] = [
+                    {"key": "cateId", "name": "分类", "value": self._site_cats(site)},
+                    {"key": "by", "name": "排序", "value": f["by"]},
+                    {"key": "class", "name": "类型", "value": f["class"]},
+                    {"key": "area", "name": "地区", "value": f["area"]},
+                    {"key": "year", "name": "年份", "value": f["year"]},
+                    {"key": "quark", "name": "夸克",
+                     "value": [{"n": "不限", "v": "0"}, {"n": "仅夸克免登", "v": "1"}]},
+                ]
             res["filters"] = filters
         return res
 
@@ -1369,67 +1761,72 @@ class Spider(Spider):
         return {"list": []}
 
     def categoryContent(self, tid, pg, filter, extend):
+        self._ensure_sites()
         pg = int(pg or 1)
-        site = self.site
-        ext = dict(extend or {})
-        tid_s = str(tid)
-        if "|" in tid_s:
-            sid, cat_v = tid_s.split("|", 1)
-            if sid in self.sites:
-                site = self.sites[sid]
-                if not ext.get("cateId"):
-                    ext["cateId"] = cat_v
-        elif tid_s != str(site["id"]) and not ext.get("cateId"):
-            ext["cateId"] = tid_s
+        site = self.sites.get(str(tid))
+        if site is None:
+            return {"list": [], "page": pg, "pagecount": 1, "limit": 90, "total": 0}
         _ensure_url(site)
-        try:
-            vods = maccms_category(site, tid_s, pg, ext)
-        except Exception:
-            vods = []
+        ext = dict(extend or {})
+        if not ext.get("cateId"):
+            ext["cateId"] = self._site_cats(site)[0]["v"]
+        ckey = (site["id"], pg, json.dumps(ext, sort_keys=True, ensure_ascii=False),
+                self.fast_filter, bool(self.quark.cookie))
+        ent = self._page_cache.get(ckey)
+        if ent and time.time() - ent[1] < 300:
+            return {"list": [dict(v) for v in ent[0]], "page": pg, "pagecount": 999,
+                    "limit": 90, "total": 999999}
+        vods = self._call(site, lambda: maccms_category(site, tid, pg, ext))
         if vods and str(ext.get("quark")) == "1":
-            vods = self._verify_pan(vods, check_play=not self.fast_filter, site=site)
+            vods = self._verify_pan(site, vods, check_play=not self.fast_filter)
         for v in vods:
             v["vod_id"] = site["id"] + "@" + str(v["vod_id"])
+        if vods:
+            if len(self._page_cache) > 200:
+                for k in list(self._page_cache.keys())[:100]:
+                    self._page_cache.pop(k, None)
+            self._page_cache[ckey] = ([dict(v) for v in vods], time.time())
         return {"list": vods, "page": pg, "pagecount": 999, "limit": 90, "total": 999999}
 
+    def _search_one(self, site, key, pg):
+        try:
+            _ensure_url(site)
+            vods = self._call(site, lambda: maccms_search(site, key, pg))
+        except Exception:
+            return []
+        for v in vods:
+            v["vod_id"] = site["id"] + "@" + str(v["vod_id"])
+            rk = v.get("vod_remarks") or ""
+            v["vod_remarks"] = ("[%s] %s" % (site["name"], rk)).strip()
+        return vods
+
     def searchContent(self, key, quick, pg="1"):
+        self._ensure_sites()
         pg = int(pg or 1)
-        if getattr(self, "_selected", ""):
-            _ensure_url(self.site)
-            try:
-                vods = maccms_search(self.site, key, pg)
-            except Exception:
-                vods = []
-            for v in vods:
-                v["vod_id"] = self.site["id"] + "@" + str(v["vod_id"])
-            return {"list": vods}
-
-        def work(site):
-            try:
-                _ensure_url(site)
-                found = maccms_search(site, key, pg)
-            except Exception:
-                return []
-            out = []
-            for v in found:
-                v = dict(v)
-                v["vod_id"] = site["id"] + "@" + str(v["vod_id"])
-                rem = v.get("vod_remarks") or ""
-                v["vod_remarks"] = "%s·%s" % (site["name"], rem) if rem else site["name"]
-                out.append(v)
-            return out
-
-        merged = []
-        with ThreadPoolExecutor(max_workers=max(1, len(self.sites))) as ex:
-            for part in ex.map(work, list(self.sites.values())):
-                merged.extend(part)
-        return {"list": merged}
+        order = [self.sites[i] for i in SITE_IDS]
+        ex = ThreadPoolExecutor(max_workers=len(order))
+        futs = [ex.submit(self._search_one, s, key, pg) for s in order]
+        _fwait(futs, timeout=15)
+        ex.shutdown(wait=False)
+        out = []
+        for f in futs:
+            if f.done():
+                try:
+                    out.extend(f.result())
+                except Exception:
+                    pass
+        return {"list": out}
 
     def detailContent(self, array):
+        self._ensure_sites()
         if not array:
             return {"list": []}
         vod_id = array[0]
-        if "@" not in vod_id:
+        site = None
+        if "@" in vod_id:
+            sid, real_id = vod_id.split("@", 1)
+            site = self.sites.get(sid)
+        if site is None:
             pans = {}
             for name, rx in PAN_RES:
                 if rx.search(vod_id):
@@ -1439,11 +1836,12 @@ class Spider(Spider):
                                   "vod_play_from": "直连$$$嗅探$$$解析",
                                   "vod_play_url": "播放$%s$$$播放$%s$$$播放$%s" % (vod_id, vod_id, vod_id)}]}
             return {"list": [self._build_vod(vod_id, vod_id, "", "", pans)]}
-        sid, real_id = vod_id.split("@", 1)
-        site = self.sites.get(sid, self.site) if getattr(self, "sites", None) else self.site
         _ensure_url(site)
+        ent = self._detail_cache.get(vod_id)
+        if ent and time.time() - ent[1] < 600:
+            return {"list": [dict(ent[0])]}
         try:
-            pans, raw_html = maccms_detail_pans(site, real_id)
+            pans, raw_html = detail_pans_failover(site, real_id)
             soup = BeautifulSoup(raw_html, "html.parser") if BeautifulSoup else None
             title = (soup.select_one("h1") or soup.select_one("title")).get_text(strip=True) if soup else ""
             pic = ""
@@ -1455,25 +1853,93 @@ class Spider(Spider):
                 info = soup.select_one(".module-info-introduction-content") or soup.select_one(".vod_content")
                 content = info.get_text(strip=True) if info else ""
             if not pans:
-                return {"list": [{"vod_id": vod_id, "vod_name": title or site["id"],
-                                  "vod_play_from": "提示",
-                                  "vod_play_url": "未找到夸克网盘链接$none"}]}
-            return {"list": [self._build_vod(vod_id, title, pic, content, pans)]}
+                vod = {"vod_id": vod_id, "vod_name": title or site["id"], "vod_pic": pic,
+                       "vod_content": content,
+                       "vod_play_from": "提示",
+                       "vod_play_url": "未找到夸克网盘链接$none"}
+            else:
+                vod = self._build_vod(vod_id, title, pic, content, pans)
+            if vod["vod_play_from"] == "提示" and title:
+                vod = self._fallback_other_sites(site, vod, title, pans.get("夸克", []))
+            if vod["vod_play_from"] != "提示":
+                if len(self._detail_cache) > 200:
+                    for k in list(self._detail_cache.keys())[:100]:
+                        self._detail_cache.pop(k, None)
+                self._detail_cache[vod_id] = (dict(vod), time.time())
+            return {"list": [vod]}
         except Exception:
             return {"list": []}
 
-    def _vod_pan_links(self, real_id, site=None):
-        site = site or self.site
-        ckey = (site["id"], real_id)
-        ent = self._link_cache.get(ckey)
+    @staticmethod
+    def _norm_title(t):
+        t = re.sub(r"[\(（\[【]\s*(19|20)\d{2}\s*[\)）\]】]", "", t or "")
+        return re.sub(r"[\s\W_]+", "", t).lower()
+
+    def _fallback_other_sites(self, cur, vod, title, tried_links):
+        key = self._norm_title(title)
+        if not key:
+            return vod
+        ent = self._fb_cache.get(key)
+        if ent and time.time() - ent[1] < 600:
+            found = ent[0]
+        else:
+            tried = set()
+            for l in tried_links:
+                pid, _ = QuarkDrive._parse_share(l)
+                tried.add(pid)
+
+            def probe(other):
+                links = []
+                try:
+                    _ensure_url(other)
+                    cands = [v for v in maccms_search(other, title, 1)
+                             if self._norm_title(v.get("vod_name")) == key][:2]
+                    for v in cands:
+                        pans, _ = detail_pans_failover(other, v["vod_id"])
+                        for l in pans.get("夸克", []):
+                            pid, _ = QuarkDrive._parse_share(l)
+                            if pid and pid not in tried:
+                                links.append(l)
+                except Exception:
+                    pass
+                return other, links
+
+            others = [self.sites[i] for i in SITE_IDS if i != cur["id"]]
+            with ThreadPoolExecutor(max_workers=len(others)) as ex:
+                res = list(ex.map(probe, others))
+            found, seen = [], set(tried)
+            for other, links in res:
+                uniq = []
+                for l in links:
+                    pid, _ = QuarkDrive._parse_share(l)
+                    if pid not in seen:
+                        seen.add(pid)
+                        uniq.append(l)
+                if uniq:
+                    found.append((other["name"], uniq))
+            self._fb_cache[key] = (found, time.time())
+        froms, urls = [], []
+        for name, links in found:
+            v = self._build_vod(vod["vod_id"], title, "", "", {"夸克": links}, src="[%s]" % name)
+            if v["vod_play_from"] != "提示":
+                froms.append(v["vod_play_from"])
+                urls.append(v["vod_play_url"])
+        if not froms:
+            return vod
+        vod["vod_play_from"] = "$$$".join(froms)
+        vod["vod_play_url"] = "$$$".join(urls)
+        return vod
+
+    def _vod_pan_links(self, site, real_id):
+        ent = self._link_cache.get(real_id)
         if ent and time.time() - ent[1] < 1800:
             return ent[0]
         try:
-            pans, _ = maccms_detail_pans(site, real_id)
+            pans, _ = detail_pans_failover(site, real_id)
             links = pans.get("夸克") or []
         except Exception:
             links = []
-        self._link_cache[ckey] = (links, time.time())
+        self._link_cache[real_id] = (links, time.time())
         return links
 
     def _quark_playable(self, url):
@@ -1492,13 +1958,24 @@ class Spider(Spider):
         self._play_cache[url] = (ok, time.time(), 6 * 3600 if ok else 600)
         return ok
 
-    def _verify_pan(self, vods, check_play=True, site=None):
+    def _share_alive(self, url):
+        ent = self._alive_cache.get(url)
+        if ent and time.time() - ent[1] < ent[2]:
+            return ent[0]
+        try:
+            ok = bool(self.quark.list_videos(url, limit=1))
+        except Exception:
+            ok = False
+        self._alive_cache[url] = (ok, time.time(), 1800 if ok else 300)
+        return ok
+
+    def _verify_pan(self, site, vods, check_play=True):
         def work(v):
-            links = self._vod_pan_links(v["vod_id"], site=site)
+            links = self._vod_pan_links(site, v["vod_id"])
             if not links:
                 return False
             if not check_play:
-                return True
+                return any(self._share_alive(u) for u in links[:3])
             for u in links[:2]:
                 if self._quark_playable(u):
                     return True
@@ -1541,26 +2018,53 @@ class Spider(Spider):
             parts.append(ext)
         return " · ".join(parts)
 
-    def _build_vod(self, vod_id, title, pic, content, pans):
-        quark_lines = []
-        for link in pans.get("夸克", []):
+    @staticmethod
+    def _nat_key(name):
+        parts = re.split(r"(\d+)", (name or "").lower())
+        return [int(x) if i % 2 else x for i, x in enumerate(parts)]
+
+    def _build_vod(self, vod_id, title, pic, content, pans, src=""):
+        links, seen = [], set()
+        for link in sorted(pans.get("夸克", []), key=lambda u: "pwd=" not in u):
+            pid, _ = QuarkDrive._parse_share(link)
+            if pid and pid not in seen:
+                seen.add(pid)
+                links.append(link)
+
+        def one(link):
             try:
-                items = self.quark.list_videos(link, limit=500)
+                return link, self.quark.list_videos(link, limit=500)
             except Exception:
-                items = []
+                return link, []
+
+        if len(links) > 1:
+            with ThreadPoolExecutor(max_workers=min(4, len(links))) as ex:
+                results = list(ex.map(one, links))
+        else:
+            results = [one(l) for l in links]
+
+        quark_lines, reasons = [], []
+        for link, items in results:
             if items:
                 eps = []
+                items = sorted(items, key=lambda it: self._nat_key(it.get("file_name", "")))
                 for i, it in enumerate(items):
                     lb = self._ep_display(it["file_name"], i + 1, it.get("size"))
                     eps.append(f"{lb}$Q~{it['file_name']}__{it['fid']}+{it['pwd_id']}"
                                f"+{it['share_fid_token']}")
                 quark_lines.append((len(eps), "#".join(eps)))
+            else:
+                r = self.quark.last_error(link)
+                if r and r not in reasons:
+                    reasons.append(r)
         play_from, play_url = [], []
         for i, (cnt, urls) in enumerate(sorted(quark_lines, key=lambda x: -x[0])):
-            play_from.append(f"夸克无限{cnt}集#{i + 1}")
+            play_from.append(f"{src}夸克无限{cnt}集#{i + 1}")
             play_url.append(urls)
         if not play_from:
-            play_from, play_url = ["提示"], ["夸克分享已失效或未找到夸克链接，请返回换一条$none"]
+            why = "；".join(reasons[:2]) or "未找到夸克链接"
+            play_from = ["提示"]
+            play_url = ["夸克分享不可用：%s，请返回换一条$none" % why.replace("$", "").replace("#", "")]
         return {"vod_id": vod_id, "vod_name": title, "vod_pic": pic, "vod_content": content,
                 "vod_play_from": "$$$".join(play_from), "vod_play_url": "$$$".join(play_url)}
 
@@ -1679,6 +2183,9 @@ class Spider(Spider):
                 head, pwd_id, fid_token = rest.rsplit("+", 2)
                 fid = head.split("__", 1)[-1] if "__" in head else head
                 rst = self._quark_play(pwd_id, fid, fid_token)
+                if not rst.get("url"):
+                    time.sleep(0.5)
+                    rst = self._quark_play(pwd_id, fid, fid_token)
                 if rst.get("url"):
                     return rst
                 return {"parse": 0, "msg": "夸克无限线路获取失败，请重试或换集"}
