@@ -114,6 +114,12 @@
       "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/zhuiying.py"
     },
     {
+      "key": "kanke_py",
+      "name": "小客视频",
+      "type": 3,
+      "api": "https://gh-proxy.org/raw.githubusercontent.com/danteswx/mytv/tvbox/py/kanke.py"
+    },
+    {
       "key": "OKEmby_py",
       "name": "O K 公益",
       "type": 3,
