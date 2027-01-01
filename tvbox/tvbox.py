@@ -190,74 +190,97 @@ class 文件加解密器:
             print(f"✗ 加密失败 {输入文件}: {e}")
             return False
     
+    def 解析JSON内容(self, 内容, 最大层数=8):
+        """解析明文、原单层格式及重复套用的相同Hex/AES封装。"""
+        import re
+
+        for 层数 in range(最大层数 + 1):
+            文本 = 内容.strip().lstrip('\ufeff')
+            文本 = re.sub(r'^\s*//.*$', '', 文本, flags=re.MULTILINE).strip()
+            try:
+                return json.loads(文本), 层数
+            except json.JSONDecodeError as e:
+                JSON错误 = e
+
+            if not re.fullmatch(r'[0-9a-fA-F]+', 文本):
+                raise ValueError(
+                    f"第 {层数} 层内容不是有效JSON或Hex封装；JSON解析错误: {JSON错误}"
+                ) from JSON错误
+            if 层数 >= 最大层数:
+                raise ValueError(f"超过最大解密层数 {最大层数}，尚未得到JSON")
+
+            try:
+                原始数据 = bytes.fromhex(文本)
+                if not 原始数据.startswith(b'$#'):
+                    raise ValueError("缺少有效的起始标记")
+                头部末尾 = 原始数据.find(b'#$', 2)
+                if 头部末尾 == -1:
+                    raise ValueError("未找到有效的头部结束标记")
+                头部末尾 += 2
+                # 与原脚本一致：尾部13字节是IV，key/iv按字符0补足16字节。
+                real_key = 原始数据[2:头部末尾 - 2].decode('utf-8')
+                real_iv = 原始数据[-13:].decode('utf-8')
+                密文 = 原始数据[头部末尾:-13]
+                if not 密文 or len(密文) % AES.block_size:
+                    raise ValueError("密文为空或长度不是AES块大小的整数倍")
+            except ValueError as e:
+                raise ValueError(f"第 {层数 + 1} 层封装格式错误: {e}") from e
+
+            try:
+                cipher = AES.new(
+                    real_key.ljust(16, '0').encode(), AES.MODE_CBC,
+                    real_iv.ljust(16, '0').encode()
+                )
+                明文字节 = unpad(cipher.decrypt(密文), AES.block_size)
+            except ValueError as e:
+                raise ValueError(f"第 {层数 + 1} 层AES解密失败: {e}") from e
+            try:
+                内容 = 明文字节.decode('utf-8')
+            except UnicodeDecodeError as e:
+                raise ValueError(f"第 {层数 + 1} 层明文不是有效UTF-8") from e
+            print(f"  ✓ 第 {层数 + 1} 层处理成功，继续检查JSON")
+
+    def 保存JSON(self, data, 输出文件):
+        """同目录临时文件写完后再替换，防止失败截断原输入/输出。"""
+        输出路径 = Path(输出文件)
+        临时路径 = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode='w', encoding='utf-8', dir=str(输出路径.parent),
+                prefix=f'.{输出路径.name}.', suffix='.tmp', delete=False
+            ) as f:
+                临时路径 = f.name
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            os.replace(临时路径, 输出路径)
+            临时路径 = None
+        finally:
+            if 临时路径 is not None:
+                try:
+                    os.unlink(临时路径)
+                except FileNotFoundError:
+                    pass
+
     def 解密文件(self, 输入文件, 输出文件):
-        """解密单个文件（支持本地文件或URL）"""
+        """读取明文、单层或多层封装；解析前不触碰输出文件。"""
+        阶段 = "读取输入"
         try:
             print(f"解密: {输入文件} -> {输出文件}")
-
-            # 判断输入是URL还是本地文件
             if self.是URL(输入文件):
                 内容 = self.从URL获取内容(输入文件)
                 if 内容 is None:
                     return False
-                hex数据 = 内容.strip()
             else:
                 with open(输入文件, 'r', encoding='utf-8') as f:
-                    hex数据 = f.read().strip()
+                    内容 = f.read()
 
-            # 移除JavaScript风格的注释（// 开头的行，含缩进）
-            import re
-            hex数据 = re.sub(r'^\s*//.*$', '', hex数据, flags=re.MULTILINE).strip()
-
-            # 尝试直接解析为JSON（如果已经是JSON格式）
-            try:
-                data = json.loads(hex数据)
-                with open(输出文件, 'w', encoding='utf-8') as f:
-                    json.dump(data, f, ensure_ascii=False, indent=2)
-                print(f"✓ 直接保存JSON成功: {输入文件}")
-                return True
-            except json.JSONDecodeError:
-                # 不是JSON格式，尝试解密
-                pass
-
-            # 检查是否为有效的hex数据
-            import re
-            if not re.match(r'^[0-9a-fA-F]+$', hex数据):
-                raise ValueError("内容既不是有效的JSON也不是有效的hex加密数据")
-
-            # 解析Hex数据
-            header_marker = self.字符串转hex("#$")
-            header_pos = hex数据.find(header_marker)
-            if header_pos == -1:
-                raise ValueError("文件格式错误，未找到有效的头部标记")
-
-            header_end = header_pos + 4
-            header_hex = hex数据[:header_end]
-            iv_hex = hex数据[-26:]
-            cipher_hex = hex数据[header_end:-26]
-
-            # 提取key和iv
-            real_key = self.hex转字符串(header_hex)[2:-2]
-            real_iv = self.hex转字符串(iv_hex)
-
-            # AES解密
-            填充key = real_key.ljust(16, '0').encode()
-            填充iv = real_iv.ljust(16, '0').encode()
-            cipher = AES.new(填充key, AES.MODE_CBC, 填充iv)
-            decrypted = unpad(cipher.decrypt(bytes.fromhex(cipher_hex)), 16)
-
-            明文 = decrypted.decode()
-            # 清理解密文本中的注释行（含缩进的 // 注释）
-            明文 = re.sub(r'^\s*//.*$', '', 明文, flags=re.MULTILINE)
-
-            with open(输出文件, 'w', encoding='utf-8') as f:
-                json.dump(json.loads(明文), f, ensure_ascii=False, indent=2)
-
-            print(f"✓ 解密成功: {输入文件}")
+            阶段 = "解析内容"
+            data, 层数 = self.解析JSON内容(内容)
+            阶段 = "写入JSON"
+            self.保存JSON(data, 输出文件)
+            print(f"✓ 解密成功（{层数} 层）: {输入文件}")
             return True
-
         except Exception as e:
-            print(f"✗ 解密失败 {输入文件}: {e}")
+            print(f"✗ {阶段}失败 {输入文件}: {e}")
             return False
     
     def 获取URL内容(self, url, 输出文件):
@@ -311,7 +334,7 @@ class 文件加解密器:
 
         if not 文件列表:
             print(f"在 {输入目录} 中未找到文件")
-            return
+            return False
 
         print(f"找到 {len(文件列表)} 个文件进行处理...")
 
@@ -342,6 +365,7 @@ class 文件加解密器:
                     成功计数 += 1
 
         print(f"\n处理完成: 成功 {成功计数}/{len(文件列表)} 个文件")
+        return 成功计数 == len(文件列表)
 
 def main():
     if len(sys.argv) < 3:
@@ -373,13 +397,17 @@ def main():
     输入是URL = 加解密器.是URL(输入路径)
     输入路径是目录 = os.path.isdir(输入路径) if not 输入是URL else False
 
-    if 批量模式 or 输入路径是目录 or 输入是URL:
-        加解密器.批量处理(输入路径, 输出路径, 模式)
-    else:
-        if 模式 == "enc":
-            加解密器.加密文件(输入路径, 输出路径)
+    try:
+        if 批量模式 or 输入路径是目录 or 输入是URL:
+            成功 = 加解密器.批量处理(输入路径, 输出路径, 模式)
+        elif 模式 == "enc":
+            成功 = 加解密器.加密文件(输入路径, 输出路径)
         else:
-            加解密器.解密文件(输入路径, 输出路径)
+            成功 = 加解密器.解密文件(输入路径, 输出路径)
+    except Exception as e:
+        print(f"✗ 处理失败: {e}")
+        return 1
+    return 0 if 成功 else 1
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
